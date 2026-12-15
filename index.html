@@ -523,15 +523,16 @@ function renderAdmin(){
  $('aPed').innerHTML=lista.length?`<table class="stack"><thead><tr><th>Fecha pedido</th><th>Ref.</th><th>Cliente</th><th>Puerto</th><th>Entrega</th><th>Ubicación</th><th>Importe</th><th>Estado</th></tr></thead><tbody>${lista.map(x=>{const p=PORTS.find(q=>q.id===x.port)||{nom:x.port,verts:[]},v=p.verts.find(q=>q.id===x.vert)||{nom:x.vert};return`<tr><td>${esc(x.creado)}</td><td>${esc(x.ref)}</td><td>${esc(String(x.nom).toLocaleUpperCase('es'))}<br><small>${esc(x.tel)}</small></td><td>${esc(p.nom)} · ${esc(v.nom)}<br><small>${esc(fechaTxt(x.fecha))} · ${esc(x.tiempo)}${v.m?' · '+v.m:''}</small></td><td>${x.dir?esc(x.dest)+'<br><small>'+esc(x.dir)+' · '+esc(x.pais)+'</small><br><small>'+(x.envio==='Gratis'?'Envío gratis':'<b>Cobrar envío</b>')+'</small>':''}</td><td>${esc(x.ubic)}</td><td>${fmt(x.importe||0)}${x.cupon?'<br><small>'+esc(x.cupon)+'</small>':''}</td><td>${x.estado!=='Bizum pendiente de verificar'?'<span class="tag ok">'+esc(x.estado)+'</span>':`<button class="btn sm" data-ok="${esc(x.ref)}">Marcar Bizum recibido</button>`}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Sin pedidos.</p>';
 }
 $('cSerie').innerHTML=Object.entries(SERIES).map(([v,[a,z]])=>`<option value="${v}">${v==100?'100000 en adelante':a+'–'+z} · ${v} %</option>`).join('');
+let ultCup='';
 function sigCupon(){const used=new Set(adm.cupones.map(x=>String(x.code)));const[a,z]=SERIES[$('cSerie').value];for(let n=a;n<=z;n++)if(!used.has(String(n)))return String(n);return''}
-function renderCupones(){const cs=adm.cupones;$('cCode').value=sigCupon()||'Agotados';
+function renderCupones(){const cs=adm.cupones;$('cCode').value=ultCup||(sigCupon()?'Se asigna al crearlo':'Agotados');
  $('aCup').innerHTML=cs.length?`<table class="stack"><thead><tr><th>Código</th><th>Descuento</th><th>Uso</th><th>Caduca</th><th>Estado</th><th></th></tr></thead><tbody>${cs.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.valor)} %</td><td>${c.usos?'Usado'+(c.pedido?' · '+esc(c.pedido):''):'Sin usar'}</td><td>${c.cad?esc(fechaTxt(c.cad)):'Nunca'}</td><td>${c.activo?'Activo':'Desactivado'}</td><td><button class="btn ghost sm" data-copy="${esc(c.code)}">Copiar mensaje</button> <button class="btn ghost sm" data-tog="${esc(c.code)}">${c.activo?'Desactivar':'Activar'}</button></td></tr>`).join('')}</tbody></table>`:'<p class="hint">Aún no has creado cupones.</p>'}
-$('cSerie').onchange=()=>{$('cCode').value=sigCupon()||'Agotados'};
+$('cSerie').onchange=()=>{ultCup='';$('cCode').value=ultCup||(sigCupon()?'Se asigna al crearlo':'Agotados')};
 $('fCup').addEventListener('submit',async e=>{e.preventDefault();
  const sv=$('cSerie').value;$('eCup').textContent='Creando…';
  const r=await llamar(db.crearCupon(sv,$('cCad').value));
  if(r.error){$('eCup').textContent=r.error==='red'?'':r.error;return}
- $('eCup').textContent='';e.target.reset();$('cSerie').value=sv;toast('Cupón '+r.code+' creado.');cargarAdmin()});
+ $('eCup').textContent='';e.target.reset();$('cSerie').value=sv;ultCup=r.code;toast('Cupón '+r.code+' creado.');cargarAdmin()});
 $('vAdmin').onclick=async e=>{const f=e.target.closest('[data-f]');if(f){filtro=filtro===f.dataset.f?'':f.dataset.f;renderAdmin();return}
  const o=e.target.closest('[data-ok]');if(o){o.disabled=true;const r=await llamar(db.marcar(o.dataset.ok));if(!r.error){toast('Pedido '+o.dataset.ok+' marcado como cobrado.');cargarAdmin()}else o.disabled=false;return}
  const t=e.target.closest('[data-tog]');if(t){t.disabled=true;await llamar(db.activarCupon(t.dataset.tog));cargarAdmin();return}
