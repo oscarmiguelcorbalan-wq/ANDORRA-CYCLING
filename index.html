@@ -110,7 +110,7 @@ pre,.scroll{overflow-x:auto}
 </header>
 <section class="hero"><div>
  <h1>Tu puerto, tu tiempo, grabado</h1>
- <p>Relieve 3D del puerto con la carretera en rojo y una placa con tu nombre, la fecha y tu crono. Elige, escribe y mira cómo queda antes de pedirlo.</p>
+ <p>Relieve 3D del puerto con la carretera en rojo, una chincheta en la salida, la bandera a cuadros en la llegada y una placa con tu nombre, la fecha y tu crono. Elige, escribe y mira cómo queda antes de pedirlo.</p>
 </div></section>
 
 <main>
@@ -264,7 +264,7 @@ const PORTS=[
  {"id":"els-cortals","nom":"Els Cortals","alt":"2.083 m","verts":[{"id":"r04","m":"ACC-04","nom":"Encamp","km":"8,9 km","des":"+754 m","pen":"8,5 %","esq":[[23.055,74.578],[79.861,71.159],[82.502,90.276],[23.266,94.096]]}]},
  {"id":"engolasters","nom":"Engolasters","alt":"1.649 m","verts":[{"id":"r20","m":"ACC-20","nom":"Escaldes-Engordany","km":"6,4 km","des":"+540 m","pen":"8,4 %","esq":[[24.665,76.531],[78.363,73.275],[80.794,91.395],[24.929,95.01]]}]},
  {"id":"estacio-de-pal","nom":"Estació de Pal","alt":"1.900 m","verts":[{"id":"r10","m":"ACC-10","nom":"Erts","km":"8,4 km","des":"+560 m","pen":"6,7 %","esq":[[22.867,74.35],[80.036,70.912],[82.701,90.145],[23.071,93.989]]}]},
- {"id":"la-comella","nom":"La Comella","alt":"1.347 m","verts":[{"id":"r19","m":"ACC-19","nom":"Escaldes-Engordany","km":"4,1 km","des":"+238 m","pen":"5,8 %","esq":[[26.428,74.732],[76.493,71.235],[77.673,88.257],[27.569,91.832]]},{"id":"r21","m":"ACC-21","nom":"Rotonda de la Comella","km":"4,3 km","des":"+348 m","pen":"8,1 %","esq":[[24.031,75.762],[78.953,72.441],[81.466,90.955],[24.275,94.651]]}]},
+ {"id":"la-comella","nom":"La Comella","alt":"1.347 m","verts":[{"id":"r19","m":"ACC-19","nom":"Escaldes-Engordany","km":"4,1 km","des":"+238 m","pen":"5,8 %","esq":[[26.217,75.046],[76.698,71.557],[78.059,88.897],[27.227,92.508]]},{"id":"r21","m":"ACC-21","nom":"Rotonda de la Comella","km":"4,3 km","des":"+348 m","pen":"8,1 %","esq":[[24.513,76.259],[78.486,72.752],[80.548,91.372],[25.093,95.163]]}]},
  {"id":"la-peguera","nom":"La Peguera","alt":"1.821 m","verts":[{"id":"r14","m":"ACC-14","nom":"Sant Julià de Lòria","km":"13,9 km","des":"+911 m","pen":"6,6 %","esq":[[23.984,75.705],[78.997,72.38],[81.515,90.923],[24.227,94.624]]}]},
  {"id":"la-rabassa","nom":"La Rabassa","alt":"2.037 m","verts":[{"id":"r16","m":"ACC-16","nom":"Sant Julià de Lòria","km":"17,4 km","des":"+1.127 m","pen":"6,5 %","esq":[[25.43,73.544],[77.347,70.429],[79.655,87.818],[25.715,91.264]]}]},
  {"id":"port-d-envalira","nom":"Port d'Envalira","alt":"2.408 m","verts":[{"id":"r05","m":"ACC-05","nom":"Pas de la Casa","km":"4,9 km","des":"+319 m","pen":"6,4 %","esq":[[23.547,75.175],[79.404,71.805],[81.98,90.618],[23.775,94.375]]},{"id":"r18","m":"ACC-18","nom":"Escaldes-Engordany","km":"26 km","des":"+1.345 m","pen":"5,2 %","esq":[[20.57,71.564],[82.169,67.899],[85.149,88.54],[20.682,92.675]]}]},
@@ -315,7 +315,7 @@ function colocar(){const c=$('foto').parentElement.clientWidth/100;if(!esqAct||!
  const dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1;
  const g=(sx*dy2-dx2*sy)/D,h=(dx1*sy-sx*dy1)/D;
  $('sobre').style.transform=`matrix3d(${[(x1-x0+g*x1)/W,(y1-y0+g*y1)/W,0,g/W,(x3-x0+h*x3)/H,(y3-y0+h*y3)/H,0,h/H,0,0,1,0,x0,y0,0,1].join()})`}
-function modelo(d,p,v){const puesto=d.nom||d.tiempo,src='modelos/'+v.m+'.jpg';
+function modelo(d,p,v){const puesto=d.nom||d.tiempo,src='modelos/'+v.m+'.jpg?v=2';
  if($('foto').getAttribute('src')!==src)$('foto').src=src;
  $('foto').alt=`Souvenir de ${p.nom} desde ${v.nom} con la placa`;
  $('sobre').innerHTML=plateSVG(puesto?d:{...d,nom:'Joan García',fecha:'2026-12-14',tiempo:'00:42:35'},true);fitAll($('sobre'));
