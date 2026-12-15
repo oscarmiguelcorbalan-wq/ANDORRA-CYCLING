@@ -34,16 +34,16 @@ nav button[aria-current=true]{background:#f3f3f1;color:var(--dark)}
 .hero p{color:#b9bcc1;max-width:62ch;margin:.6em 0 0}
 main{max-width:1240px;margin:auto;padding:24px 20px 60px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
-@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.pv{order:-1}}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .step{font-family:"Barlow Condensed";font-weight:700;font-size:24px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
 .step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);font-size:17px}
 .panel+.panel{margin-top:18px}
-.ports{display:grid;gap:10px}
-.port{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:start;padding:14px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ports{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.port{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:start;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .port[aria-pressed=true]{border-color:var(--red)}
 .port[disabled]{opacity:.5;cursor:default}
-.port h3{font-size:22px}
+.port h3{font-size:20px;line-height:1.1}
 .port small{color:var(--mute)}
 .tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -56,10 +56,12 @@ input,select{width:100%;min-height:46px;padding:10px 12px;border-radius:8px;bord
 .hint{font-size:14px;color:var(--mute);margin:4px 0 0}
 .err{color:var(--red);font-size:14px;margin:4px 0 0;min-height:0}
 .pv{position:sticky;top:16px}
-@media(max-width:880px){.pv{position:static}}
+@media(max-width:880px){.grid{gap:16px}.pv,.pv>.panel{display:contents}}
 .photo{position:relative;border-radius:14px;overflow:hidden;background:#2a2b2e;aspect-ratio:1}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo .note{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:6px}
+.sobre{position:absolute;left:0;top:0;width:500px;height:170px;transform-origin:0 0;mix-blend-mode:multiply;pointer-events:none}.sobre svg{width:500px;height:170px;display:block}
+@media(max-width:880px){.photo{order:-1;position:sticky;top:8px;z-index:2;width:min(100%,40vh);justify-self:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}.plate{margin-top:0}}
+.photo .note{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:6px}
 .plate{margin-top:16px}
 .plate svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
 .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
@@ -137,7 +139,7 @@ pre,.scroll{overflow-x:auto}
 
    <div class="pv">
     <div class="panel">
-     <div class="photo"><img id="foto" alt="Relieve del Coll d'Ordino con la placa montada" src="placa-blanca.jpg"><span class="note">Foto de muestra</span></div>
+     <div class="photo"><img id="foto" alt="" width="800" height="800"><div class="sobre" id="sobre" aria-hidden="true"></div><span class="note" id="nota"></span></div>
      <div class="plate" id="plate"></div>
      <div class="cap"><span>Vista previa de tu placa · 100 × 34 mm</span><span id="capPort"></span></div>
      <label class="check"><input type="checkbox" id="ok"> He revisado nombre, fecha y tiempo y quiero la placa así.</label>
@@ -239,10 +241,22 @@ pre,.scroll{overflow-x:auto}
 <script>
 {
 const PORTS=[
- {id:'ordino',nom:"Coll d'Ordino",alt:'1.980 m',foto:true,verts:[
-  {id:'montaup',nom:'Canillo · Montaup',km:'8,9 km',des:'+457 m',pen:'5,1 %'},
-  {id:'ordino',nom:'Ordino',km:'9,9 km',des:'+693 m',pen:'7 %'}]},
- {id:'gallina',nom:'Coll de la Gallina',prox:true},
+ {"id":"arcalis","nom":"Arcalís","alt":"2.229 m","verts":[{"id":"r08","m":"ACC-08","nom":"El Serrat","km":"10,5 km","des":"+724 m","pen":"6,9 %","esq":[[22.515,73.923],[80.363,70.45],[83.076,89.899],[22.706,93.788]]}]},
+ {"id":"arinsal","nom":"Arinsal","alt":"1.914 m","verts":[{"id":"r12","m":"ACC-12","nom":"Erts","km":"7 km","des":"+574 m","pen":"8,2 %","esq":[[23.573,75.207],[79.379,71.84],[81.952,90.637],[23.802,94.391]]}]},
+ {"id":"certers","nom":"Certers","alt":"1.310 m","verts":[{"id":"r13","m":"ACC-13","nom":"Sant Julià de Lòria","km":"5,2 km","des":"+400 m","pen":"7,8 %","esq":[[26.02,74.273],[76.798,71.219],[79.032,88.243],[26.322,91.615]]}]},
+ {"id":"ordino","nom":"Coll d'Ordino","alt":"1.980 m","verts":[{"id":"montaup","m":"ACC-02","nom":"Canillo · Montaup","km":"8,9 km","des":"+457 m","pen":"5,1 %","esq":[[23.628,75.272],[79.329,71.911],[81.894,90.674],[23.858,94.421]]},{"id":"ordino","m":"ACC-07","nom":"Ordino","km":"9,9 km","des":"+693 m","pen":"7 %","esq":[[22.396,73.778],[80.474,70.293],[83.203,89.816],[22.582,93.72]]}]},
+ {"id":"coll-de-la-gallina","nom":"Coll de la Gallina","alt":"1.910 m","verts":[{"id":"r15","m":"ACC-15","nom":"Sant Julià · Fontaneda","km":"12,2 km","des":"+1.019 m","pen":"8,4 %","esq":[[22.764,74.225],[80.131,70.777],[82.811,90.073],[22.964,93.93]]},{"id":"r17","m":"ACC-17","nom":"Aixovall · Bixessarri","km":"11,9 km","des":"+982 m","pen":"8,3 %","esq":[[23.564,75.106],[79.374,71.312],[81.111,90.6],[24.487,94.597]]}]},
+ {"id":"collada-de-beixalis","nom":"Collada de Beixalís","alt":"1.795 m","verts":[{"id":"r06","m":"ACC-06","nom":"Encamp","km":"6,6 km","des":"+556 m","pen":"8,4 %","esq":[[23.828,75.515],[79.142,72.174],[81.682,90.814],[24.065,94.535]]},{"id":"r09","m":"ACC-09","nom":"Anyós","km":"8,7 km","des":"+594 m","pen":"6,8 %","esq":[[22.889,74.376],[80.016,70.941],[82.679,90.16],[23.094,94.001]]}]},
+ {"id":"coma-de-ransol","nom":"Coma de Ransol","alt":"1.944 m","verts":[{"id":"r03","m":"ACC-03","nom":"Ransol","km":"4,5 km","des":"+280 m","pen":"6,2 %","esq":[[22.601,74.027],[80.283,70.563],[82.985,89.959],[22.795,93.837]]}]},
+ {"id":"el-forn","nom":"El Forn","alt":"1.915 m","verts":[{"id":"r01","m":"ACC-01","nom":"Canillo","km":"5,2 km","des":"+388 m","pen":"7,5 %","esq":[[23.61,75.251],[79.345,71.888],[81.913,90.662],[23.84,94.411]]}]},
+ {"id":"els-cortals","nom":"Els Cortals","alt":"2.083 m","verts":[{"id":"r04","m":"ACC-04","nom":"Encamp","km":"8,9 km","des":"+754 m","pen":"8,5 %","esq":[[23.055,74.578],[79.861,71.159],[82.502,90.276],[23.266,94.096]]}]},
+ {"id":"engolasters","nom":"Engolasters","alt":"1.649 m","verts":[{"id":"r20","m":"ACC-20","nom":"Escaldes-Engordany","km":"6,4 km","des":"+540 m","pen":"8,4 %","esq":[[24.665,76.531],[78.363,73.275],[80.794,91.395],[24.929,95.01]]}]},
+ {"id":"estacio-de-pal","nom":"Estació de Pal","alt":"1.900 m","verts":[{"id":"r10","m":"ACC-10","nom":"Erts","km":"8,4 km","des":"+560 m","pen":"6,7 %","esq":[[22.867,74.35],[80.036,70.912],[82.701,90.145],[23.071,93.989]]}]},
+ {"id":"la-comella","nom":"La Comella","alt":"1.347 m","verts":[{"id":"r19","m":"ACC-19","nom":"Escaldes-Engordany","km":"4,1 km","des":"+238 m","pen":"5,8 %","esq":[[26.428,74.732],[76.493,71.235],[77.673,88.257],[27.569,91.832]]},{"id":"r21","m":"ACC-21","nom":"Rotonda de la Comella","km":"4,3 km","des":"+348 m","pen":"8,1 %","esq":[[24.031,75.762],[78.953,72.441],[81.466,90.955],[24.275,94.651]]}]},
+ {"id":"la-peguera","nom":"La Peguera","alt":"1.821 m","verts":[{"id":"r14","m":"ACC-14","nom":"Sant Julià de Lòria","km":"13,9 km","des":"+911 m","pen":"6,6 %","esq":[[23.984,75.705],[78.997,72.38],[81.515,90.923],[24.227,94.624]]}]},
+ {"id":"la-rabassa","nom":"La Rabassa","alt":"2.037 m","verts":[{"id":"r16","m":"ACC-16","nom":"Sant Julià de Lòria","km":"17,4 km","des":"+1.127 m","pen":"6,5 %","esq":[[25.43,73.544],[77.347,70.429],[79.655,87.818],[25.715,91.264]]}]},
+ {"id":"port-d-envalira","nom":"Port d'Envalira","alt":"2.408 m","verts":[{"id":"r05","m":"ACC-05","nom":"Pas de la Casa","km":"4,9 km","des":"+319 m","pen":"6,4 %","esq":[[23.547,75.175],[79.404,71.805],[81.98,90.618],[23.775,94.375]]},{"id":"r18","m":"ACC-18","nom":"Escaldes-Engordany","km":"26 km","des":"+1.345 m","pen":"5,2 %","esq":[[20.57,71.564],[82.169,67.899],[85.149,88.54],[20.682,92.675]]}]},
+ {"id":"port-de-cabus","nom":"Port de Cabús","alt":"2.302 m","verts":[{"id":"r11","m":"ACC-11","nom":"Erts","km":"15,6 km","des":"+962 m","pen":"6,2 %","esq":[[21.683,72.914],[81.136,69.358],[83.962,89.319],[21.842,93.312]]}]},
  {id:'3nacions',nom:'3 Nacions',prox:true}
 ];
 const $=id=>document.getElementById(id);
@@ -255,7 +269,7 @@ let user=store.get('acc_session',null);
 function fechaTxt(v){if(!v)return'';const[y,m,d]=v.split('-');return d+'.'+m+'.'+y}
 function tiempoOk(t){return /^\d{2}:[0-5]\d:[0-5]\d$/.test(t)}
 
-function plateSVG(o){
+function plateSVG(o,sinFondo){
  const p=PORTS.find(x=>x.id===o.port),v=p.verts.find(x=>x.id===o.vert);
  const nom=esc((o.nom||'TU NOMBRE').toLocaleUpperCase('es'));
  const fe=esc(fechaTxt(o.fecha)||'DD.MM.AAAA'),ti=esc(o.tiempo||'00:00:00');
@@ -263,9 +277,9 @@ function plateSVG(o){
  const nsz=nom.length>18?26:nom.length>14?30:34;
  const fit=m=>`class="nm" data-max="${m}"`;
  return `<svg viewBox="0 0 500 170" role="img" aria-label="Placa blanca con ${nom}">
-  <rect x="1" y="1" width="498" height="168" rx="8" fill="#fff" stroke="#b9bcc0"/>
-  <text x="22" y="34" ${F} font-weight="700" font-size="20" fill="#111">${esc(p.nom.toUpperCase())}   /   ${p.alt}</text>
-  <text x="478" y="34" text-anchor="end" ${F} font-weight="600" font-size="14" letter-spacing="1" fill="#111">${esc(v.nom.toUpperCase())}</text>
+  ${sinFondo?'':'<rect x="1" y="1" width="498" height="168" rx="8" fill="#fff" stroke="#b9bcc0"/>'}
+  <text x="22" y="34" ${F} class="nm" data-max="274" font-weight="700" font-size="20" fill="#111">${esc(p.nom.toUpperCase())}   /   ${p.alt}</text>
+  <text x="478" y="34" text-anchor="end" ${F} class="nm" data-max="170" font-weight="600" font-size="14" letter-spacing="1" fill="#111">${esc(v.nom.toUpperCase())}</text>
   <rect x="22" y="40" width="50" height="5" fill="#e3241b"/><line x1="72" y1="44" x2="478" y2="44" stroke="#111" stroke-width="1"/>
   <text x="22" y="${nsz>30?86:82}" ${F} font-weight="700" font-size="${nsz}" ${fit(262)} fill="#111">${nom}</text>
   <text x="22" y="108" ${F} font-weight="500" font-size="20" fill="#111">${fe}</text>
@@ -282,6 +296,18 @@ function plateSVG(o){
  </svg>`;
 }
 
+// Escribe la placa encima del modelo 3D: lleva las 4 esquinas del dibujo a las de la placa del render
+let esqAct=null;
+function colocar(){const c=$('foto').parentElement.clientWidth/100;if(!esqAct||!c)return;
+ const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=esqAct.map(q=>q.map(n=>n*c)),W=500,H=170;
+ const dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1;
+ const g=(sx*dy2-dx2*sy)/D,h=(dx1*sy-sx*dy1)/D;
+ $('sobre').style.transform=`matrix3d(${[(x1-x0+g*x1)/W,(y1-y0+g*y1)/W,0,g/W,(x3-x0+h*x3)/H,(y3-y0+h*y3)/H,0,h/H,0,0,1,0,x0,y0,0,1].join()})`}
+function modelo(d,p,v){const puesto=d.nom||d.tiempo,src='modelos/'+v.m+'.jpg';
+ if($('foto').getAttribute('src')!==src)$('foto').src=src;
+ $('foto').alt=`Souvenir de ${p.nom} desde ${v.nom} con la placa`;
+ $('sobre').innerHTML=plateSVG(puesto?d:{...d,nom:'Joan García',fecha:'2026-12-14',tiempo:'00:42:35'},true);fitAll($('sobre'));
+ $('nota').textContent=puesto?'Así quedará el tuyo':'Ejemplo';esqAct=v.esq;colocar()}
 function fitAll(r){r.querySelectorAll('text.nm').forEach(t=>{try{const m=+t.dataset.max;t.removeAttribute('textLength');if(t.getComputedTextLength()>m){t.setAttribute('textLength',m);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}})}
 function datos(){return{port:st.port,vert:st.vert,estilo:'alu',nom:$('fNom').value.trim(),fecha:$('fFecha').value,tiempo:$('fTiempo').value.trim()}}
 function validar(d){
@@ -293,7 +319,7 @@ function validar(d){
  return'';
 }
 function render(){
- $('ports').innerHTML=PORTS.map(p=>`<button class="port" data-p="${p.id}" aria-pressed="${st.port===p.id}" ${p.prox?'disabled':''}><span><h3>${esc(p.nom)}</h3><small>${p.prox?'Relieve en preparación':p.alt+' · '+p.verts.length+' vertientes'}</small></span>${p.prox?'<span class="tag">Próximamente</span>':''}</button>`).join('');
+ $('ports').innerHTML=PORTS.map(p=>`<button class="port" data-p="${p.id}" aria-pressed="${st.port===p.id}" ${p.prox?'disabled':''}><span><h3>${esc(p.nom)}</h3><small>${p.prox?'Próximamente':p.alt+' · '+(p.verts.length>1?p.verts.length+' vertientes':'desde '+esc(p.verts[0].nom))}</small></span></button>`).join('');
  const p=PORTS.find(x=>x.id===st.port);
  $('verts').innerHTML=p.verts.map(v=>`<button data-v="${v.id}" aria-pressed="${st.vert===v.id}"><b>Desde ${esc(v.nom)}</b><span>${v.km} · ${v.des} · ${v.pen}</span></button>`).join('');
  preview();
@@ -301,7 +327,7 @@ function render(){
 function preview(){
  const d=datos();
  $('plate').innerHTML=plateSVG(d);fitAll($('plate'));
- const v=PORTS.find(x=>x.id===st.port).verts.find(x=>x.id===st.vert);
+ const pt=PORTS.find(x=>x.id===st.port),v=pt.verts.find(x=>x.id===st.vert);modelo(d,pt,v);
  $('capPort').textContent=PORTS.find(x=>x.id===st.port).nom+' desde '+v.nom;
  $('cNom').textContent=(d.nom.length?d.nom.length+'/22 · ':'Máximo 22 caracteres. ')+'Se graba en mayúsculas.';
  const touched=d.nom||d.tiempo;
@@ -387,6 +413,8 @@ function setModo(m){modo=m;$('tEnt').setAttribute('aria-pressed',m==='ent');$('t
 function abrirAuth(){setModo('ent');$('dlg').showModal()}
 function salir(){user=null;store.set('acc_session',null);cuentaUI()}
 
+new ResizeObserver(colocar).observe($('foto').parentElement);
+document.fonts&&document.fonts.ready.then(()=>{fitAll($('sobre'));fitAll($('plate'))});
 $('ports').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;st.port=b.dataset.p;st.vert=PORTS.find(x=>x.id===st.port).verts[0].id;render()};
 $('verts').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.vert=b.dataset.v;render()};
 ['fNom','fFecha'].forEach(id=>$(id).addEventListener('input',preview));
