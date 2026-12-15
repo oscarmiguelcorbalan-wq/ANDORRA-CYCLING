@@ -125,7 +125,7 @@ pre,.scroll{overflow-x:auto}
     <div class="panel">
      <h2 class="step"><b>2</b>Tus datos</h2>
      <label for="fNom">Nombre del ciclista</label>
-     <input id="fNom" maxlength="22" autocomplete="name" placeholder="Óscar Corbalán">
+     <input id="fNom" maxlength="22" autocomplete="name" placeholder="Joan García">
      <p class="hint" id="cNom">Máximo 22 caracteres. Se graba en mayúsculas.</p>
      <div class="row">
       <div><label for="fFecha">Fecha</label><input id="fFecha" type="date"></div>
@@ -141,7 +141,7 @@ pre,.scroll{overflow-x:auto}
 
    <div class="pv">
     <div class="panel">
-     <div class="photo"><img id="foto" alt="Relieve del Coll d'Ordino con la placa montada" src="alu.jpg"><span class="note">Foto de muestra del acabado</span></div>
+     <div class="photo"><img id="foto" alt="Relieve del Coll d'Ordino con la placa montada" src="alu.jpg?v=2"><span class="note">Foto de muestra del acabado</span></div>
      <div class="plate" id="plate"></div>
      <div class="cap"><span>Vista previa de tu placa · 100 × 34 mm</span><span id="capPort"></span></div>
      <label class="check"><input type="checkbox" id="ok"> He revisado nombre, fecha y tiempo y quiero la placa así.</label>
@@ -249,7 +249,7 @@ const PORTS=[
  {id:'gallina',nom:'Coll de la Gallina',prox:true},
  {id:'3nacions',nom:'3 Nacions',prox:true}
 ];
-const ESTILOS=[{id:'alu',nom:'Aluminio',txt:'Plata cepillada, letras negras',foto:'alu.jpg'},{id:'negro',nom:'Negro y oro',txt:'Fondo negro, letras oro y blanco',foto:'negro.jpg'}];
+const ESTILOS=[{id:'alu',nom:'Aluminio',txt:'Plata cepillada, letras negras',foto:'alu.jpg?v=2'},{id:'negro',nom:'Negro y oro',txt:'Fondo negro, letras oro y blanco',foto:'negro.jpg?v=2'}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
