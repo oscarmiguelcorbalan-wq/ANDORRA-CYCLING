@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Andorra Cycling Collection</title>
-<meta name="description" content="Web de pedidos para personalizar un souvenir de relieve 3D de un puerto de montaña ciclista. El cliente elige puerto y vertiente, escribe su nombre, la fecha y su tiempo, y ve al momento la placa grabada. Puede entrar con una cuenta para guardar un historial de sus placas o pedir como invitado. Estilo de placa de cronometraje en aluminio o negro y oro.">
+<meta name="description" content="Web de pedidos para personalizar un souvenir de relieve 3D de un puerto de montaña ciclista. El cliente elige puerto y vertiente, escribe su nombre, la fecha y su tiempo, y ve al momento la placa grabada. Puede entrar con una cuenta para guardar un historial de sus placas o pedir como invitado. Placa blanca con letras negras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -133,15 +133,11 @@ pre,.scroll{overflow-x:auto}
      </div>
      <p class="err" id="eForm"></p>
     </div>
-    <div class="panel">
-     <h2 class="step"><b>3</b>Acabado de la placa</h2>
-     <div class="seg" id="estilos"></div>
-    </div>
    </div>
 
    <div class="pv">
     <div class="panel">
-     <div class="photo"><img id="foto" alt="Relieve del Coll d'Ordino con la placa montada" src="alu.jpg?v=2"><span class="note">Foto de muestra del acabado</span></div>
+     <div class="photo"><img id="foto" alt="Relieve del Coll d'Ordino con la placa montada" src="placa-blanca.jpg"><span class="note">Foto de muestra</span></div>
      <div class="plate" id="plate"></div>
      <div class="cap"><span>Vista previa de tu placa · 100 × 34 mm</span><span id="capPort"></span></div>
      <label class="check"><input type="checkbox" id="ok"> He revisado nombre, fecha y tiempo y quiero la placa así.</label>
@@ -249,12 +245,11 @@ const PORTS=[
  {id:'gallina',nom:'Coll de la Gallina',prox:true},
  {id:'3nacions',nom:'3 Nacions',prox:true}
 ];
-const ESTILOS=[{id:'alu',nom:'Aluminio',txt:'Plata cepillada, letras negras',foto:'alu.jpg?v=2'},{id:'negro',nom:'Negro y oro',txt:'Fondo negro, letras oro y blanco',foto:'negro.jpg?v=2'}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let st={port:'ordino',vert:'montaup',estilo:'alu'};
+let st={port:'ordino',vert:'montaup'};
 let user=store.get('acc_session',null);
 
 function fechaTxt(v){if(!v)return'';const[y,m,d]=v.split('-');return d+'.'+m+'.'+y}
@@ -267,23 +262,8 @@ function plateSVG(o){
  const F='font-family="Barlow Condensed, Barlow, sans-serif"';
  const nsz=nom.length>18?26:nom.length>14?30:34;
  const fit=m=>`class="nm" data-max="${m}"`;
- if(o.estilo==='negro') return `<svg viewBox="0 0 500 170" role="img" aria-label="Placa negra con ${nom}">
-  <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26272a"/><stop offset="1" stop-color="#111214"/></linearGradient></defs>
-  <rect x="1" y="1" width="498" height="168" rx="8" fill="url(#gb)" stroke="#3a3b3f"/>
-  <g fill="none" stroke="#c99a33" stroke-width="4"><circle cx="58" cy="112" r="22"/><circle cx="118" cy="112" r="22"/><path d="M58 112 L80 78 L106 78 L118 112 M80 78 L92 112 L58 112 M104 70 L110 70"/></g>
-  <circle cx="98" cy="52" r="8" fill="#c99a33"/><path d="M84 64 L104 62 L98 84 Z" fill="#c99a33"/>
-  <line x1="160" y1="22" x2="160" y2="148" stroke="#c99a33" stroke-width="2"/>
-  <text x="178" y="46" ${F} font-weight="700" font-size="25" fill="#d8ab45">${esc(p.nom.toUpperCase())} · ${p.alt}</text>
-  <text x="178" y="66" ${F} font-weight="600" font-size="14" letter-spacing="2" fill="#e6e6e6">${esc(v.nom.toUpperCase())}</text>
-  <text x="178" y="${66+nsz+4}" ${F} font-weight="700" font-size="${nsz}" ${fit(300)} fill="#fff">${nom}</text>
-  <text x="178" y="130" ${F} font-weight="500" font-size="22" fill="#e6e6e6">${fe}</text>
-  <text x="318" y="130" ${F} font-weight="700" font-size="24" fill="#d8ab45">${ti}</text>
-  <text x="178" y="155" ${F} font-weight="500" font-size="17" fill="#e6e6e6">${v.km}     ${v.des}     ${v.pen}</text>
- </svg>`;
- return `<svg viewBox="0 0 500 170" role="img" aria-label="Placa de aluminio con ${nom}">
-  <defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eceef0"/><stop offset=".5" stop-color="#c9ccd0"/><stop offset="1" stop-color="#e4e6e8"/></linearGradient>
-  <pattern id="br" width="500" height="2" patternUnits="userSpaceOnUse"><rect width="500" height="1" fill="#fff" opacity=".18"/></pattern></defs>
-  <rect x="1" y="1" width="498" height="168" rx="8" fill="url(#ga)" stroke="#9a9ea3"/><rect x="1" y="1" width="498" height="168" rx="8" fill="url(#br)"/>
+ return `<svg viewBox="0 0 500 170" role="img" aria-label="Placa blanca con ${nom}">
+  <rect x="1" y="1" width="498" height="168" rx="8" fill="#fff" stroke="#b9bcc0"/>
   <text x="22" y="34" ${F} font-weight="700" font-size="20" fill="#111">${esc(p.nom.toUpperCase())}   /   ${p.alt}</text>
   <text x="478" y="34" text-anchor="end" ${F} font-weight="600" font-size="14" letter-spacing="1" fill="#111">${esc(v.nom.toUpperCase())}</text>
   <rect x="22" y="40" width="50" height="5" fill="#e3241b"/><line x1="72" y1="44" x2="478" y2="44" stroke="#111" stroke-width="1"/>
@@ -303,7 +283,7 @@ function plateSVG(o){
 }
 
 function fitAll(r){r.querySelectorAll('text.nm').forEach(t=>{try{const m=+t.dataset.max;t.removeAttribute('textLength');if(t.getComputedTextLength()>m){t.setAttribute('textLength',m);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}})}
-function datos(){return{port:st.port,vert:st.vert,estilo:st.estilo,nom:$('fNom').value.trim(),fecha:$('fFecha').value,tiempo:$('fTiempo').value.trim()}}
+function datos(){return{port:st.port,vert:st.vert,estilo:'alu',nom:$('fNom').value.trim(),fecha:$('fFecha').value,tiempo:$('fTiempo').value.trim()}}
 function validar(d){
  if(!d.nom)return'Escribe el nombre del ciclista.';
  if(d.nom.length>22)return'El nombre no cabe: máximo 22 caracteres.';
@@ -316,13 +296,11 @@ function render(){
  $('ports').innerHTML=PORTS.map(p=>`<button class="port" data-p="${p.id}" aria-pressed="${st.port===p.id}" ${p.prox?'disabled':''}><span><h3>${esc(p.nom)}</h3><small>${p.prox?'Relieve en preparación':p.alt+' · '+p.verts.length+' vertientes'}</small></span>${p.prox?'<span class="tag">Próximamente</span>':''}</button>`).join('');
  const p=PORTS.find(x=>x.id===st.port);
  $('verts').innerHTML=p.verts.map(v=>`<button data-v="${v.id}" aria-pressed="${st.vert===v.id}"><b>Desde ${esc(v.nom)}</b><span>${v.km} · ${v.des} · ${v.pen}</span></button>`).join('');
- $('estilos').innerHTML=ESTILOS.map(e=>`<button data-e="${e.id}" aria-pressed="${st.estilo===e.id}"><b>${e.nom}</b><span>${e.txt}</span></button>`).join('');
  preview();
 }
 function preview(){
  const d=datos();
  $('plate').innerHTML=plateSVG(d);fitAll($('plate'));
- $('foto').src=ESTILOS.find(e=>e.id===st.estilo).foto;
  const v=PORTS.find(x=>x.id===st.port).verts.find(x=>x.id===st.vert);
  $('capPort').textContent=PORTS.find(x=>x.id===st.port).nom+' desde '+v.nom;
  $('cNom').textContent=(d.nom.length?d.nom.length+'/22 · ':'Máximo 22 caracteres. ')+'Se graba en mayúsculas.';
@@ -411,7 +389,6 @@ function salir(){user=null;store.set('acc_session',null);cuentaUI()}
 
 $('ports').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;st.port=b.dataset.p;st.vert=PORTS.find(x=>x.id===st.port).verts[0].id;render()};
 $('verts').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.vert=b.dataset.v;render()};
-$('estilos').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;st.estilo=b.dataset.e;render()};
 ['fNom','fFecha'].forEach(id=>$(id).addEventListener('input',preview));
 $('fTiempo').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=d.replace(/^(\d{2})(\d{1,2})?(\d{1,2})?$/,(m,a,b,c)=>a+(b?':'+b:'')+(c?':'+c:''));preview()});
 $('ok').onchange=preview;
@@ -513,7 +490,7 @@ $('fAuth').addEventListener('submit',async e=>{
  user=r.user;store.set('acc_session',user);$('dlg').close();$('aPass').value='';$('eAuth').textContent='';cuentaUI();toast('Hola, '+user.nombre.split(' ')[0]+'.');
 });
 $('hist').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const x=histCache[+b.dataset.r];if(!x)return;
- st={port:x.port,vert:x.vert,estilo:x.estilo};$('fNom').value=x.nom;$('fFecha').value=x.fecha;$('fTiempo').value=x.tiempo;vista('crear');render();scrollTo({top:0,behavior:'smooth'})};
+ st={port:x.port,vert:x.vert};$('fNom').value=x.nom;$('fFecha').value=x.fecha;$('fTiempo').value=x.tiempo;vista('crear');render();scrollTo({top:0,behavior:'smooth'})};
 
 $('fFecha').max=hoy();$('fFecha').value=hoy();
 $('demo').hidden=REMOTO;
