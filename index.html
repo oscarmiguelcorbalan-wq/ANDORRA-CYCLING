@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andorra Cycling Collection</title>
+<meta name="description" content="Web de pedidos para personalizar un souvenir de relieve 3D de un puerto de montaña ciclista. El cliente elige puerto y vertiente, escribe su nombre, la fecha y su tiempo, y ve al momento la placa grabada. Puede entrar con una cuenta para guardar un historial de sus placas o pedir como invitado. Estilo de placa de cronometraje en aluminio o negro y oro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f1,#121314);--card:light-dark(#fff,#1c1d1f);--ink:light-dark(#151617,#f1f1ef);--mute:light-dark(#5d6166,#a3a7ad);
+--line:light-dark(#dcdad6,#303236);--red:#e3241b;--gold:#c99a33;--dark:#17181a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit}
+header{background:var(--dark);color:#f3f3f1}
+.bar{max-width:1240px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:700;font-size:22px;letter-spacing:.02em}
+.logo svg{flex:none}
+nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav button,.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-weight:600}
+nav button{background:transparent;color:#f3f3f1;border-color:#3a3c40}
+nav button[aria-current=true]{background:#f3f3f1;color:var(--dark)}
+.btn{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--dark);color:#f3f3f1;padding:8px 20px 34px}
+.hero div{max-width:1240px;margin:auto}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.hero p{color:#b9bcc1;max-width:62ch;margin:.6em 0 0}
+main{max-width:1240px;margin:auto;padding:24px 20px 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.pv{order:-1}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step{font-family:"Barlow Condensed";font-weight:700;font-size:24px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);font-size:17px}
+.panel+.panel{margin-top:18px}
+.ports{display:grid;gap:10px}
+.port{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:start;padding:14px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.port[aria-pressed=true]{border-color:var(--red)}
+.port[disabled]{opacity:.5;cursor:default}
+.port h3{font-size:22px}
+.port small{color:var(--mute)}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.seg button{flex:1 1 150px;min-height:56px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:8px 12px;text-align:start}
+.seg button[aria-pressed=true]{border-color:var(--red)}
+.seg span{display:block;color:var(--mute);font-size:14px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;min-height:46px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+.err{color:var(--red);font-size:14px;margin:4px 0 0;min-height:0}
+.pv{position:sticky;top:16px}
+@media(max-width:880px){.pv{position:static}}
+.photo{position:relative;border-radius:14px;overflow:hidden;background:#2a2b2e;aspect-ratio:1}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .note{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:6px}
+.plate{margin-top:16px}
+.plate svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.actions .btn{flex:1 1 200px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:500}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hcard svg{width:100%;height:auto}
+.hcard p{margin:8px 0;color:var(--mute);font-size:14px}
+.empty{text-align:center;padding:40px 20px;color:var(--mute)}
+dialog{border:none;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{padding:22px}
+.dlg h2{font-size:30px}
+.tabs{display:flex;gap:6px;margin:14px 0 4px}
+.tabs button{flex:1;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;max-width:calc(100% - 32px)}
+.demo{font-size:13px;color:var(--mute);margin-top:22px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat span{display:block;color:var(--mute);font-size:14px}.stat b{font-family:"Barlow Condensed";font-size:34px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+td small{color:var(--mute)}.btn.sm{min-height:36px;padding:0 10px;font-size:14px}.tag.ok{background:#1f8a4c;color:#fff}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+.cupf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+[hidden]{display:none!important}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#f3f3f1"/><path d="M4 26 L12 14 L17 20 L23 9 L30 26Z" fill="#cfd0d2"/><path d="M5 25 C10 22 12 17 16 19 S22 12 28 11" stroke="#e3241b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Andorra Cycling Collection</div>
+  <nav>
+   <button id="nCrear" aria-current="true">Crear placa</button>
+   <button id="nHist">Mi historial</button>
+   <button id="nAdmin" hidden>Pedidos (interno)</button>
+   <button id="nCuenta">Entrar</button>
+  </nav>
+ </div>
+</header>
+<section class="hero"><div>
+ <h1>Tu puerto, tu tiempo, grabado</h1>
+ <p>Relieve 3D del puerto con la carretera en rojo y una placa con tu nombre, la fecha y tu crono. Elige, escribe y mira cómo queda antes de pedirlo.</p>
+</div></section>
+
+<main>
+ <div id="vCrear">
+  <div class="grid">
+   <div>
+    <div class="panel">
+     <h2 class="step"><b>1</b>Elige el puerto</h2>
+     <div class="ports" id="ports"></div>
+     <div id="vertWrap">
+      <label>Vertiente</label>
+      <div class="seg" id="verts"></div>
+     </div>
+    </div>
+    <div class="panel">
+     <h2 class="step"><b>2</b>Tus datos</h2>
+     <label for="fNom">Nombre del ciclista</label>
+     <input id="fNom" maxlength="22" autocomplete="name" placeholder="Óscar Corbalán">
+     <p class="hint" id="cNom">Máximo 22 caracteres. Se graba en mayúsculas.</p>
+     <div class="row">
+      <div><label for="fFecha">Fecha</label><input id="fFecha" type="date"></div>
+      <div><label for="fTiempo">Tiempo (hh:mm:ss)</label><input id="fTiempo" inputmode="numeric" placeholder="00:42:35" maxlength="8"></div>
+     </div>
+     <p class="err" id="eForm"></p>
+    </div>
+    <div class="panel">
+     <h2 class="step"><b>3</b>Acabado de la placa</h2>
+     <div class="seg" id="estilos"></div>
+    </div>
+   </div>
+
+   <div class="pv">
+    <div class="panel">
+     <div class="photo"><img id="foto" alt="Relieve del Coll d'Ordino con la placa montada" src="alu.jpg"><span class="note">Foto de muestra del acabado</span></div>
+     <div class="plate" id="plate"></div>
+     <div class="cap"><span>Vista previa de tu placa · 100 × 34 mm</span><span id="capPort"></span></div>
+     <label class="check"><input type="checkbox" id="ok"> He revisado nombre, fecha y tiempo y quiero la placa así.</label>
+     <div class="actions">
+      <button class="btn" id="bPedir" disabled>Solicitar pedido</button>
+      <button class="btn ghost" id="bGuardar">Guardar en mi historial</button>
+     </div>
+     <p class="hint" id="hGuest"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div id="vHist" hidden>
+  <h2 class="cond" style="font-size:38px;margin-bottom:6px">Mi historial</h2>
+  <p class="hint" id="hHist" style="margin-bottom:18px"></p>
+  <div class="hist" id="hist"></div>
+ </div>
+
+ <div id="vAdmin" hidden>
+  <h2 class="cond" style="font-size:38px">Control interno de pedidos</h2>
+  <p class="hint" style="margin-bottom:16px">Solo para ti. La ubicación sale de la zona horaria y el idioma del dispositivo del cliente.</p>
+  <form id="fClave" class="panel" hidden style="max-width:420px">
+   <label for="aClave">Clave de administrador</label><input id="aClave" type="password" autocomplete="current-password" required>
+   <div class="actions"><button class="btn" type="submit">Entrar</button></div>
+  </form>
+  <div id="aDatos">
+  <div class="stats" id="aStats"></div>
+  <h3 class="cond" style="font-size:26px;margin:26px 0 10px">Cupones de descuento</h3>
+  <div class="panel">
+   <form id="fCup" class="cupf">
+    <div><label for="cSerie">Serie</label><select id="cSerie"></select></div>
+    <div><label for="cCode">Número de cupón</label><input id="cCode" readonly aria-describedby="eCup"></div>
+    <div><label for="cCad">Caduca el</label><input id="cCad" type="date"></div>
+    <div style="align-self:end"><button class="btn" type="submit" style="width:100%">Crear cupón</button></div>
+   </form>
+   <p class="err" id="eCup"></p>
+   <div class="scroll" id="aCup"></div>
+  </div>
+  <h3 class="cond" style="font-size:26px;margin:26px 0 10px">Por cliente</h3>
+  <div class="panel scroll" id="aCli"></div>
+  <h3 class="cond" style="font-size:26px;margin:26px 0 10px" id="aTit">Todos los pedidos</h3>
+  <div class="panel scroll" id="aPed"></div>
+  </div>
+ </div>
+
+ <p class="demo" id="demo">Modo prueba: sin servidor conectado, todo se guarda solo en este navegador.</p>
+</main>
+
+<dialog id="dlg"><form class="dlg" id="fAuth" method="dialog">
+ <h2>Tu cuenta</h2>
+ <p class="hint">Con cuenta guardas el historial de todas tus placas y puedes repetirlas. También puedes pedir sin cuenta.</p>
+ <div class="tabs"><button type="button" id="tEnt" aria-pressed="true">Entrar</button><button type="button" id="tReg" aria-pressed="false">Crear cuenta</button></div>
+ <div id="regOnly" hidden><label for="aNom">Nombre</label><input id="aNom" autocomplete="name"></div>
+ <label for="aMail">Correo</label><input id="aMail" type="email" autocomplete="email" required>
+ <label for="aPass">Contraseña</label><input id="aPass" type="password" autocomplete="current-password" minlength="6" required>
+ <p class="err" id="eAuth"></p>
+ <div class="actions"><button class="btn" id="bAuth" type="submit">Entrar</button><button class="btn ghost" type="button" id="bCerrar">Seguir sin cuenta</button></div>
+</form></dialog>
+
+<dialog id="dlgOut"><div class="dlg">
+ <h2 id="oNom"></h2><p class="hint" id="oMail"></p>
+ <div class="actions"><button class="btn ghost" id="bSalir">Cerrar sesión</button><button class="btn" id="bVolver">Volver</button></div>
+</div></dialog>
+
+<dialog id="dlgPago"><form class="dlg" id="fPago" method="dialog">
+ <h2>Pago con Bizum</h2>
+ <p class="hint">Pedido <b id="pRef"></b> · Importe <b id="pImp"></b></p>
+ <p id="pGratis" hidden style="font-weight:600;margin:12px 0">Con tu cupón el souvenir es gratis: no hace falta Bizum.</p>
+ <ol id="pPasos" style="padding-inline-start:20px;margin:12px 0">
+  <li>Abre Bizum en la app de tu banco.</li>
+  <li>Envía el importe al <b id="pNum"></b>.</li>
+  <li>En el concepto escribe <b id="pCon"></b>.</li>
+ </ol>
+ <label for="pTel">Tu teléfono (el del Bizum)</label>
+ <div style="display:flex;gap:8px">
+  <span id="pPre" style="flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-weight:600"><svg width="22" height="15" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#10069f"/><rect x="1" width="1" height="2" fill="#fedd00"/><rect x="2" width="1" height="2" fill="#d50032"/></svg>+376</span>
+  <input id="pTel" inputmode="tel" autocomplete="tel-national" placeholder="612 345" maxlength="11">
+ </div>
+ <label for="pCup">Cupón de descuento (opcional)</label>
+ <div style="display:flex;gap:8px"><input id="pCup" inputmode="numeric" maxlength="6" placeholder="10000"><button class="btn ghost" type="button" id="bCup" style="flex:none">Aplicar</button></div>
+ <p class="hint" id="hCup"></p>
+ <label for="pMail">Tu correo (para la confirmación)</label>
+ <input id="pMail" type="email" autocomplete="email">
+ <p class="err" id="ePago"></p>
+ <div class="actions"><button class="btn" type="submit" id="bPagar">Ya he enviado el Bizum</button><button class="btn ghost" type="button" id="bPagoX">Cancelar</button></div>
+ <p class="hint">Revisamos el Bizum a mano y te confirmamos el pedido.</p>
+</form></dialog>
+
+<dialog id="dlgAviso"><div class="dlg">
+ <h2>Pedido recibido</h2>
+ <p class="hint" id="avisoTxt"></p>
+ <pre id="aviso" style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.5 Barlow,sans-serif"></pre>
+ <div class="actions"><button class="btn" id="bAvisoOk">Entendido</button></div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PORTS=[
+ {id:'ordino',nom:"Coll d'Ordino",alt:'1.980 m',foto:true,verts:[
+  {id:'montaup',nom:'Canillo · Montaup',km:'8,9 km',des:'+457 m',pen:'5,1 %'},
+  {id:'ordino',nom:'Ordino',km:'9,9 km',des:'+693 m',pen:'7 %'}]},
+ {id:'gallina',nom:'Coll de la Gallina',prox:true},
+ {id:'3nacions',nom:'3 Nacions',prox:true}
+];
+const ESTILOS=[{id:'alu',nom:'Aluminio',txt:'Plata cepillada, letras negras',foto:'alu.jpg'},{id:'negro',nom:'Negro y oro',txt:'Fondo negro, letras oro y blanco',foto:'negro.jpg'}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let st={port:'ordino',vert:'montaup',estilo:'alu'};
+let user=store.get('acc_session',null);
+
+function fechaTxt(v){if(!v)return'';const[y,m,d]=v.split('-');return d+'.'+m+'.'+y}
+function tiempoOk(t){return /^\d{2}:[0-5]\d:[0-5]\d$/.test(t)}
+
+function plateSVG(o){
+ const p=PORTS.find(x=>x.id===o.port),v=p.verts.find(x=>x.id===o.vert);
+ const nom=esc((o.nom||'TU NOMBRE').toLocaleUpperCase('es'));
+ const fe=esc(fechaTxt(o.fecha)||'DD.MM.AAAA'),ti=esc(o.tiempo||'00:00:00');
+ const F='font-family="Barlow Condensed, Barlow, sans-serif"';
+ const nsz=nom.length>18?26:nom.length>14?30:34;
+ const fit=m=>`class="nm" data-max="${m}"`;
+ if(o.estilo==='negro') return `<svg viewBox="0 0 500 170" role="img" aria-label="Placa negra con ${nom}">
+  <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26272a"/><stop offset="1" stop-color="#111214"/></linearGradient></defs>
+  <rect x="1" y="1" width="498" height="168" rx="8" fill="url(#gb)" stroke="#3a3b3f"/>
+  <g fill="none" stroke="#c99a33" stroke-width="4"><circle cx="58" cy="112" r="22"/><circle cx="118" cy="112" r="22"/><path d="M58 112 L80 78 L106 78 L118 112 M80 78 L92 112 L58 112 M104 70 L110 70"/></g>
+  <circle cx="98" cy="52" r="8" fill="#c99a33"/><path d="M84 64 L104 62 L98 84 Z" fill="#c99a33"/>
+  <line x1="160" y1="22" x2="160" y2="148" stroke="#c99a33" stroke-width="2"/>
+  <text x="178" y="46" ${F} font-weight="700" font-size="25" fill="#d8ab45">${esc(p.nom.toUpperCase())} · ${p.alt}</text>
+  <text x="178" y="66" ${F} font-weight="600" font-size="14" letter-spacing="2" fill="#e6e6e6">${esc(v.nom.toUpperCase())}</text>
+  <text x="178" y="${66+nsz+4}" ${F} font-weight="700" font-size="${nsz}" ${fit(300)} fill="#fff">${nom}</text>
+  <text x="178" y="130" ${F} font-weight="500" font-size="22" fill="#e6e6e6">${fe}</text>
+  <text x="318" y="130" ${F} font-weight="700" font-size="24" fill="#d8ab45">${ti}</text>
+  <text x="178" y="155" ${F} font-weight="500" font-size="17" fill="#e6e6e6">${v.km}     ${v.des}     ${v.pen}</text>
+ </svg>`;
+ return `<svg viewBox="0 0 500 170" role="img" aria-label="Placa de aluminio con ${nom}">
+  <defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eceef0"/><stop offset=".5" stop-color="#c9ccd0"/><stop offset="1" stop-color="#e4e6e8"/></linearGradient>
+  <pattern id="br" width="500" height="2" patternUnits="userSpaceOnUse"><rect width="500" height="1" fill="#fff" opacity=".18"/></pattern></defs>
+  <rect x="1" y="1" width="498" height="168" rx="8" fill="url(#ga)" stroke="#9a9ea3"/><rect x="1" y="1" width="498" height="168" rx="8" fill="url(#br)"/>
+  <text x="22" y="34" ${F} font-weight="700" font-size="20" fill="#111">${esc(p.nom.toUpperCase())}   /   ${p.alt}</text>
+  <text x="478" y="34" text-anchor="end" ${F} font-weight="600" font-size="14" letter-spacing="1" fill="#111">${esc(v.nom.toUpperCase())}</text>
+  <rect x="22" y="40" width="50" height="5" fill="#e3241b"/><line x1="72" y1="44" x2="478" y2="44" stroke="#111" stroke-width="1"/>
+  <text x="22" y="${nsz>30?86:82}" ${F} font-weight="700" font-size="${nsz}" ${fit(262)} fill="#111">${nom}</text>
+  <text x="22" y="108" ${F} font-weight="500" font-size="20" fill="#111">${fe}</text>
+  <line x1="300" y1="56" x2="300" y2="112" stroke="#111"/>
+  <g fill="none" stroke="#e3241b" stroke-width="2.5"><circle cx="330" cy="88" r="14"/><path d="M330 88 L336 80 M326 70 L334 70 M330 70 L330 74"/></g>
+  <text x="478" y="100" text-anchor="end" ${F} class="nm" data-max="128" font-weight="700" font-size="40" fill="#111">${ti}</text>
+  <line x1="22" y1="120" x2="478" y2="120" stroke="#111"/>
+  <text x="22" y="148" ${F} font-weight="600" font-size="19" fill="#111">${v.km}</text>
+  <text x="110" y="148" ${F} font-weight="600" font-size="19" fill="#111">${v.des}</text>
+  <text x="210" y="148" ${F} font-weight="600" font-size="19" fill="#111">${v.pen}</text>
+  <line x1="300" y1="130" x2="300" y2="156" stroke="#111"/>
+  <rect x="330" y="134" width="8" height="16" fill="#10069f"/><rect x="338" y="134" width="8" height="16" fill="#fedd00"/><rect x="346" y="134" width="8" height="16" fill="#d50032"/>
+  <text x="478" y="149" text-anchor="end" ${F} font-weight="700" font-size="19" letter-spacing="1" fill="#111">ANDORRA</text>
+ </svg>`;
+}
+
+function fitAll(r){r.querySelectorAll('text.nm').forEach(t=>{try{const m=+t.dataset.max;t.removeAttribute('textLength');if(t.getComputedTextLength()>m){t.setAttribute('textLength',m);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}})}
+function datos(){return{port:st.port,vert:st.vert,estilo:st.estilo,nom:$('fNom').value.trim(),fecha:$('fFecha').value,tiempo:$('fTiempo').value.trim()}}
+function validar(d){
+ if(!d.nom)return'Escribe el nombre del ciclista.';
+ if(d.nom.length>22)return'El nombre no cabe: máximo 22 caracteres.';
+ if(!d.fecha)return'Indica la fecha de la subida.';
+ if(d.fecha>hoy())return'La fecha no puede ser futura.';
+ if(!tiempoOk(d.tiempo))return'El tiempo debe ser hh:mm:ss, por ejemplo 00:42:35.';
+ return'';
+}
+function render(){
+ $('ports').innerHTML=PORTS.map(p=>`<button class="port" data-p="${p.id}" aria-pressed="${st.port===p.id}" ${p.prox?'disabled':''}><span><h3>${esc(p.nom)}</h3><small>${p.prox?'Relieve en preparación':p.alt+' · '+p.verts.length+' vertientes'}</small></span>${p.prox?'<span class="tag">Próximamente</span>':''}</button>`).join('');
+ const p=PORTS.find(x=>x.id===st.port);
+ $('verts').innerHTML=p.verts.map(v=>`<button data-v="${v.id}" aria-pressed="${st.vert===v.id}"><b>Desde ${esc(v.nom)}</b><span>${v.km} · ${v.des} · ${v.pen}</span></button>`).join('');
+ $('estilos').innerHTML=ESTILOS.map(e=>`<button data-e="${e.id}" aria-pressed="${st.estilo===e.id}"><b>${e.nom}</b><span>${e.txt}</span></button>`).join('');
+ preview();
+}
+function preview(){
+ const d=datos();
+ $('plate').innerHTML=plateSVG(d);fitAll($('plate'));
+ $('foto').src=ESTILOS.find(e=>e.id===st.estilo).foto;
+ const v=PORTS.find(x=>x.id===st.port).verts.find(x=>x.id===st.vert);
+ $('capPort').textContent=PORTS.find(x=>x.id===st.port).nom+' desde '+v.nom;
+ $('cNom').textContent=(d.nom.length?d.nom.length+'/22 · ':'Máximo 22 caracteres. ')+'Se graba en mayúsculas.';
+ const touched=d.nom||d.tiempo;
+ $('eForm').textContent=touched?validar(d):'';
+ $('bPedir').disabled=!!validar(d)||!$('ok').checked;
+ $('hGuest').textContent=user?'Sesión iniciada como '+user.nombre+'. Tus placas se guardan en tu historial.':'Sin cuenta también puedes pedir; con cuenta tendrás tu historial.';
+ $('bGuardar').textContent=user?'Guardar en mi historial':'Entrar para guardar';
+}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3600)}
+// ===== Ajustes =====
+// API: URL de la aplicación web de Apps Script (termina en /exec). Vacía = modo prueba en este navegador.
+const CONFIG={api:'https://script.google.com/macros/s/AKfycbx3jb4g083r0CUKp1YpSQ9MJPhRnshBODMWyi5f1UgtVrEN3HlHFNJaETcVf42hppQq/exec',bizum:'362 820',precio:'20'};
+const REMOTO=!!CONFIG.api;
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('es-ES')+' €';
+const nuevaRef=()=>'ACC-'+Date.now().toString(36).toUpperCase().slice(-6);
+function ubicacion(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ const m={'Europe/Andorra':'Andorra','Europe/Madrid':'España','Atlantic/Canary':'España (Canarias)','Europe/Paris':'Francia','Europe/Lisbon':'Portugal','Europe/London':'Reino Unido','Europe/Brussels':'Bélgica','Europe/Berlin':'Alemania','Europe/Rome':'Italia','Europe/Amsterdam':'Países Bajos','Europe/Zurich':'Suiza','America/Argentina/Buenos_Aires':'Argentina'};
+ return (m[tz]||tz||'Desconocida')+' · '+(navigator.language||'')}
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return s}}
+
+// ===== Datos: servidor (Apps Script + Google Sheets) o prueba local =====
+async function api(action,data){
+ const r=await fetch(CONFIG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data})});
+ return r.json();
+}
+const L={
+ hist(u){return store.get('acc_hist_'+u.mail,[])},setHist(u,h){store.set('acc_hist_'+u.mail,h)},
+ cup(){return store.get('acc_cupones',[])},setCup(c){store.set('acc_cupones',c)},
+ ped(){return store.get('acc_pedidos',[])},setPed(p){store.set('acc_pedidos',p)},
+ estadoCupon(code){const c=L.cup().find(x=>x.code===code);if(!c)return{error:'Ese cupón no existe.'};
+  if(!c.activo)return{error:'Ese cupón ya no está activo.'};if(c.cad&&c.cad<hoy())return{error:'Ese cupón ha caducado.'};
+  if(c.usos)return{error:'Ese cupón ya se ha usado.'};return{cup:c}}
+};
+const SERIES={};for(let k=1;k<=9;k++)SERIES[k*10]=[k*10000,k*10000+9999];SERIES[100]=[100000,999999];
+const db={
+ async registro(mail,nombre,h){if(REMOTO)return api('registro',{mail,nombre,h});
+  const us=store.get('acc_users',{});if(us[mail])return{error:'Ya existe una cuenta con ese correo. Entra con ella.'};
+  us[mail]={nombre,h};store.set('acc_users',us);return{user:{mail,nombre}}},
+ async login(mail,h){if(REMOTO)return api('login',{mail,h});
+  const us=store.get('acc_users',{});if(!us[mail]||us[mail].h!==h)return{error:'Correo o contraseña incorrectos.'};return{user:{mail,nombre:us[mail].nombre}}},
+ async historial(){if(REMOTO)return api('historial',{token:user.token});return{lista:L.hist(user)}},
+ async borrador(d){if(REMOTO)return api('borrador',{token:user.token,d});
+  const h=L.hist(user);h.unshift({...d,ref:'Borrador',estado:'Borrador',creado:new Date().toLocaleString('es-ES'),ts:Date.now()});L.setHist(user,h);return{ok:true}},
+ async cupon(code){if(REMOTO)return api('cupon',{code});return L.estadoCupon(code)},
+ async pedido(q){if(REMOTO)return api('pedido',{...q,token:user?user.token:''});
+  let desc=0;if(q.code){const r=L.estadoCupon(q.code);if(r.error)return r;desc=r.cup.valor;const cs=L.cup();cs.find(x=>x.code===q.code).usos=1;L.setCup(cs)}
+  const importe=Math.round(+CONFIG.precio*(1-desc/100)*100)/100;
+  const ped={...q.d,ref:q.ref,estado:importe===0?'Gratis con cupón':'Bizum pendiente de verificar',tel:'+376 '+q.tel,mail:q.mail,importe,cupon:q.code||'',creado:new Date().toLocaleString('es-ES'),ts:Date.now(),ubic:q.ubic,cuenta:user?user.mail:''};
+  if(user){const h=L.hist(user);h.unshift(ped);L.setHist(user,h)}
+  const all=L.ped();all.unshift(ped);L.setPed(all);return{ped}},
+ async admin(){if(REMOTO)return api('admin',{clave});return{pedidos:L.ped(),cupones:L.cup()}},
+ async marcar(ref){if(REMOTO)return api('marcar',{clave,ref});
+  const all=L.ped(),x=all.find(q=>q.ref===ref);if(x){x.estado='Bizum recibido';L.setPed(all);
+   if(x.cuenta){const u={mail:x.cuenta},h=L.hist(u),y=h.find(q=>q.ref===ref);if(y){y.estado='Bizum recibido';L.setHist(u,h)}}}return{ok:true}},
+ async crearCupon(serie,cad){if(REMOTO)return api('crearCupon',{clave,serie,cad});
+  const cs=L.cup(),used=new Set(cs.map(x=>x.code)),[a,z]=SERIES[serie];let code='';for(let n=a;n<=z;n++)if(!used.has(String(n))){code=String(n);break}
+  if(!code)return{error:'Ya se han usado todos los números de esta serie.'};
+  cs.unshift({code,tipo:'pct',valor:+serie,cad,usos:0,activo:true,creado:hoy()});L.setCup(cs);return{code}},
+ async activarCupon(code){if(REMOTO)return api('activarCupon',{clave,code});
+  const cs=L.cup(),x=cs.find(q=>q.code===code);if(x){x.activo=!x.activo;L.setCup(cs)}return{ok:true}}
+};
+async function llamar(p,err){try{const r=await p;if(r&&r.error){toast(r.error);if(/Sesión caducada/.test(r.error))salir();if(/Clave incorrecta/.test(r.error)){clave='';try{sessionStorage.removeItem('acc_clave')}catch(e){}}}return r||{}}
+ catch(e){toast(err||'No se ha podido conectar. Inténtalo de nuevo.');return{error:'red'}}}
+
+// ===== Historial del cliente =====
+let histCache=[];
+async function renderHist(){
+ if(!user){$('hHist').textContent='';$('hist').innerHTML='<div class="empty panel">Entra o crea una cuenta para ver el historial de tus placas.<div class="actions" style="justify-content:center"><button class="btn" id="bHistLogin" style="flex:0 1 220px">Entrar o crear cuenta</button></div></div>';$('bHistLogin').onclick=()=>abrirAuth();return}
+ $('hHist').textContent='Cargando…';$('hist').innerHTML='';
+ const r=await llamar(db.historial());const h=histCache=r.lista||[];
+ if(!user)return;
+ $('hHist').textContent=h.length+(h.length===1?' placa':' placas')+' de '+user.nombre;
+ $('hist').innerHTML=h.length?h.map((x,i)=>`<div class="hcard">${plateSVG(x)}<p>${esc(x.ref)} · ${esc(x.estado)} · ${esc(x.creado)}</p><div class="actions"><button class="btn ghost" data-r="${i}">Abrir y editar</button></div></div>`).join(''):'<div class="empty panel">Aún no tienes placas guardadas.</div>';fitAll($('hist'));
+}
+function vista(v){
+ $('vCrear').hidden=v!=='crear';$('vHist').hidden=v!=='hist';$('vAdmin').hidden=v!=='admin';
+ $('nCrear').setAttribute('aria-current',v==='crear');$('nHist').setAttribute('aria-current',v==='hist');$('nAdmin').setAttribute('aria-current',v==='admin');
+ if(v==='hist')renderHist();if(v==='admin')cargarAdmin();
+}
+function cuentaUI(){$('nCuenta').textContent=user?user.nombre.split(' ')[0]:'Entrar';preview()}
+let modo='ent';
+function setModo(m){modo=m;$('tEnt').setAttribute('aria-pressed',m==='ent');$('tReg').setAttribute('aria-pressed',m==='reg');$('regOnly').hidden=m!=='reg';$('bAuth').textContent=m==='reg'?'Crear cuenta':'Entrar';$('eAuth').textContent=''}
+function abrirAuth(){setModo('ent');$('dlg').showModal()}
+function salir(){user=null;store.set('acc_session',null);cuentaUI()}
+
+$('ports').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;st.port=b.dataset.p;st.vert=PORTS.find(x=>x.id===st.port).verts[0].id;render()};
+$('verts').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.vert=b.dataset.v;render()};
+$('estilos').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;st.estilo=b.dataset.e;render()};
+['fNom','fFecha'].forEach(id=>$(id).addEventListener('input',preview));
+$('fTiempo').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=d.replace(/^(\d{2})(\d{1,2})?(\d{1,2})?$/,(m,a,b,c)=>a+(b?':'+b:'')+(c?':'+c:''));preview()});
+$('ok').onchange=preview;
+
+// ===== Pago con Bizum y cupones =====
+let pend=null,cupAct=null;
+function importe(){const b=+CONFIG.precio||0;return cupAct?Math.round(b*(1-cupAct.valor/100)*100)/100:b}
+function pintaImp(){const gr=!!cupAct&&importe()===0;$('pPasos').hidden=gr;$('pGratis').hidden=!gr;$('bPagar').textContent=gr?'Confirmar pedido':'Ya he enviado el Bizum';$('pImp').textContent=cupAct?fmt(importe())+' (antes '+fmt(+CONFIG.precio)+', cupón '+cupAct.code+')':fmt(+CONFIG.precio)}
+$('bCup').onclick=async()=>{const code=$('pCup').value.replace(/\D/g,'');if(!code){cupAct=null;$('hCup').textContent='';pintaImp();return}
+ $('hCup').textContent='Comprobando…';const r=await llamar(db.cupon(code));cupAct=r.cup||null;
+ $('hCup').textContent=cupAct?'Cupón aplicado: '+cupAct.valor+' % de descuento.':(r.error&&r.error!=='red'?r.error:'');pintaImp()};
+$('bPedir').onclick=()=>{
+ pend={...datos(),ref:nuevaRef()};
+ $('pRef').textContent=pend.ref;$('pCon').textContent=pend.ref;
+ cupAct=null;$('pCup').value='';$('hCup').textContent='';pintaImp();
+ $('pNum').innerHTML='<svg width="18" height="12" viewBox="0 0 3 2" aria-hidden="true" style="vertical-align:-1px"><rect width="1" height="2" fill="#10069f"/><rect x="1" width="1" height="2" fill="#fedd00"/><rect x="2" width="1" height="2" fill="#d50032"/></svg> +376 '+esc(CONFIG.bizum);
+ if(user&&!$('pMail').value)$('pMail').value=user.mail;
+ $('ePago').textContent='';$('dlgPago').showModal();
+};
+$('bPagoX').onclick=()=>$('dlgPago').close();
+let enviando=false;
+$('fPago').addEventListener('submit',async e=>{
+ e.preventDefault();if(enviando)return;
+ const tel=$('pTel').value.replace(/\D/g,''),mail=$('pMail').value.trim();
+ if(tel.length<6){$('ePago').textContent='Escribe tu teléfono de Bizum.';return}
+ if(!/^\S+@\S+\.\S+$/.test(mail)){$('ePago').textContent='Escribe un correo válido para la confirmación.';return}
+ enviando=true;$('bPagar').disabled=true;$('ePago').textContent='Enviando pedido…';
+ const r=await llamar(db.pedido({d:pend,ref:pend.ref,tel,mail,code:cupAct?cupAct.code:'',ubic:ubicacion()}));
+ enviando=false;$('bPagar').disabled=false;
+ if(!r.ped){$('ePago').textContent=r.error&&r.error!=='red'?r.error:'No se ha podido enviar. Inténtalo de nuevo.';return}
+ const x=r.ped;
+ $('avisoTxt').textContent=REMOTO?'Te hemos enviado la confirmación a '+mail+'.':'Modo prueba: este es el aviso que te llegará por correo con cada pedido.';
+ $('aviso').textContent=`Pedido ${x.ref}\n${PORTS.find(p=>p.id===x.port).nom} · ${(x.nom||'').toLocaleUpperCase('es')}\n${fechaTxt(x.fecha)} · ${x.tiempo}\nImporte: ${fmt(x.importe)}${x.cupon?' (cupón '+x.cupon+')':''}\n${x.importe===0?'Gratis con tu cupón.':'Bizum al +376 '+CONFIG.bizum+' con el concepto '+x.ref+'.'}`;
+ $('dlgPago').close();$('dlgAviso').showModal();$('ok').checked=false;preview();
+});
+$('bAvisoOk').onclick=()=>$('dlgAviso').close();
+
+// ===== Control interno =====
+let filtro='',clave='',adm={pedidos:[],cupones:[]};
+try{clave=sessionStorage.getItem('acc_clave')||''}catch(e){}
+async function cargarAdmin(){
+ if(REMOTO&&!clave){$('fClave').hidden=false;$('aDatos').hidden=true;return}
+ $('fClave').hidden=true;$('aDatos').hidden=false;$('aStats').innerHTML='<p class="hint">Cargando…</p>';
+ const r=await llamar(db.admin());if(r.error){if(REMOTO&&!clave){$('fClave').hidden=false;$('aDatos').hidden=true}return}
+ adm=r;renderAdmin();renderCupones();
+}
+$('fClave').addEventListener('submit',e=>{e.preventDefault();clave=$('aClave').value;try{sessionStorage.setItem('acc_clave',clave)}catch(er){}$('aClave').value='';cargarAdmin()});
+function renderAdmin(){
+ const all=adm.pedidos;
+ const lista=filtro?all.filter(x=>x.mail===filtro):all;
+ const cobrado=all.filter(x=>x.estado!=='Bizum pendiente de verificar').reduce((a,x)=>a+(x.importe||0),0);
+ const total=all.reduce((a,x)=>a+(x.importe||0),0);
+ const cli={};all.forEach(x=>{const c=cli[x.mail]||(cli[x.mail]={mail:x.mail,nom:x.nom,tel:x.tel,n:0,imp:0,ubic:x.ubic});c.n++;c.imp+=x.importe||0});
+ const cl=Object.values(cli).sort((a,b)=>b.imp-a.imp);
+ $('aStats').innerHTML=[['Pedidos',all.length],['Clientes',cl.length],['Importe total',fmt(total)],['Bizum verificado',fmt(cobrado)]].map(([k,v])=>`<div class="stat"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+ $('aCli').innerHTML=cl.length?`<table class="stack"><thead><tr><th>Cliente</th><th>Correo</th><th>Teléfono</th><th>Ubicación</th><th>Pedidos</th><th>Importe</th><th></th></tr></thead><tbody>${cl.map(c=>`<tr><td>${esc(String(c.nom).toLocaleUpperCase('es'))}</td><td>${esc(c.mail)}</td><td>${esc(c.tel)}</td><td>${esc(c.ubic)}</td><td>${c.n}</td><td>${fmt(c.imp)}</td><td><button class="btn ghost sm" data-f="${esc(c.mail)}">${filtro===c.mail?'Quitar filtro':'Ver pedidos'}</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Aún no hay pedidos.</p>';
+ $('aTit').textContent=filtro?'Pedidos de '+filtro:'Todos los pedidos';
+ $('aPed').innerHTML=lista.length?`<table class="stack"><thead><tr><th>Fecha pedido</th><th>Ref.</th><th>Cliente</th><th>Puerto</th><th>Ubicación</th><th>Importe</th><th>Estado</th></tr></thead><tbody>${lista.map(x=>{const p=PORTS.find(q=>q.id===x.port)||{nom:x.port,verts:[]},v=p.verts.find(q=>q.id===x.vert)||{nom:x.vert};return`<tr><td>${esc(x.creado)}</td><td>${esc(x.ref)}</td><td>${esc(String(x.nom).toLocaleUpperCase('es'))}<br><small>${esc(x.tel)}</small></td><td>${esc(p.nom)} · ${esc(v.nom)}<br><small>${esc(fechaTxt(x.fecha))} · ${esc(x.tiempo)}</small></td><td>${esc(x.ubic)}</td><td>${fmt(x.importe||0)}${x.cupon?'<br><small>'+esc(x.cupon)+'</small>':''}</td><td>${x.estado!=='Bizum pendiente de verificar'?'<span class="tag ok">'+esc(x.estado)+'</span>':`<button class="btn sm" data-ok="${esc(x.ref)}">Marcar Bizum recibido</button>`}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Sin pedidos.</p>';
+}
+$('cSerie').innerHTML=Object.entries(SERIES).map(([v,[a,z]])=>`<option value="${v}">${v==100?'100000 en adelante':a+'–'+z} · ${v} %</option>`).join('');
+function sigCupon(){const used=new Set(adm.cupones.map(x=>String(x.code)));const[a,z]=SERIES[$('cSerie').value];for(let n=a;n<=z;n++)if(!used.has(String(n)))return String(n);return''}
+function renderCupones(){const cs=adm.cupones;$('cCode').value=sigCupon()||'Agotados';
+ $('aCup').innerHTML=cs.length?`<table class="stack"><thead><tr><th>Código</th><th>Descuento</th><th>Uso</th><th>Caduca</th><th>Estado</th><th></th></tr></thead><tbody>${cs.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.valor)} %</td><td>${c.usos?'Usado'+(c.pedido?' · '+esc(c.pedido):''):'Sin usar'}</td><td>${c.cad?esc(fechaTxt(c.cad)):'Nunca'}</td><td>${c.activo?'Activo':'Desactivado'}</td><td><button class="btn ghost sm" data-copy="${esc(c.code)}">Copiar mensaje</button> <button class="btn ghost sm" data-tog="${esc(c.code)}">${c.activo?'Desactivar':'Activar'}</button></td></tr>`).join('')}</tbody></table>`:'<p class="hint">Aún no has creado cupones.</p>'}
+$('cSerie').onchange=()=>{$('cCode').value=sigCupon()||'Agotados'};
+$('fCup').addEventListener('submit',async e=>{e.preventDefault();
+ const sv=$('cSerie').value;$('eCup').textContent='Creando…';
+ const r=await llamar(db.crearCupon(sv,$('cCad').value));
+ if(r.error){$('eCup').textContent=r.error==='red'?'':r.error;return}
+ $('eCup').textContent='';e.target.reset();$('cSerie').value=sv;toast('Cupón '+r.code+' creado.');cargarAdmin()});
+$('vAdmin').onclick=async e=>{const f=e.target.closest('[data-f]');if(f){filtro=filtro===f.dataset.f?'':f.dataset.f;renderAdmin();return}
+ const o=e.target.closest('[data-ok]');if(o){o.disabled=true;const r=await llamar(db.marcar(o.dataset.ok));if(!r.error){toast('Pedido '+o.dataset.ok+' marcado como cobrado.');cargarAdmin()}else o.disabled=false;return}
+ const t=e.target.closest('[data-tog]');if(t){t.disabled=true;await llamar(db.activarCupon(t.dataset.tog));cargarAdmin();return}
+ const c=e.target.closest('[data-copy]');if(c){const x=adm.cupones.find(q=>String(q.code)===c.dataset.copy);const msg=`¡Hola! Tienes un ${x.valor} % de descuento en tu placa de Andorra Cycling Collection. Usa el cupón ${x.code} al pagar (válido para un solo pedido)${x.cad?' antes del '+fechaTxt(x.cad):''}.`;
+  try{await navigator.clipboard.writeText(msg);toast('Mensaje copiado, listo para enviar.')}catch(er){toast(msg)}}};
+function ruta(){const a=location.hash==='#admin';$('nAdmin').hidden=!a;if(a)vista('admin')}
+$('nAdmin').onclick=()=>vista('admin');
+addEventListener('hashchange',ruta);
+
+// ===== Cuenta =====
+$('bGuardar').onclick=async()=>{if(!user){abrirAuth();return}const d=datos();const er=validar(d);if(er){$('eForm').textContent=er;return}
+ const r=await llamar(db.borrador(d));if(r.ok)toast('Guardada en tu historial.')};
+$('nCrear').onclick=()=>vista('crear');$('nHist').onclick=()=>vista('hist');
+$('nCuenta').onclick=()=>{if(user){$('oNom').textContent=user.nombre;$('oMail').textContent=user.mail;$('dlgOut').showModal()}else abrirAuth()};
+$('bSalir').onclick=()=>{salir();$('dlgOut').close();vista('crear');toast('Sesión cerrada.')};
+$('bVolver').onclick=()=>$('dlgOut').close();
+$('tEnt').onclick=()=>setModo('ent');$('tReg').onclick=()=>setModo('reg');
+$('bCerrar').onclick=()=>$('dlg').close();
+$('fAuth').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const mail=$('aMail').value.trim().toLowerCase(),pass=$('aPass').value;
+ if(!/^\S+@\S+\.\S+$/.test(mail)){$('eAuth').textContent='Revisa el correo.';return}
+ if(pass.length<6){$('eAuth').textContent='La contraseña necesita al menos 6 caracteres.';return}
+ const h=await hash(pass);$('eAuth').textContent='Un momento…';
+ let r;
+ if(modo==='reg'){const nombre=$('aNom').value.trim();if(!nombre){$('eAuth').textContent='Escribe tu nombre.';return}
+  r=await llamar(db.registro(mail,nombre,h));if(r.user&&!$('fNom').value)$('fNom').value=nombre}
+ else r=await llamar(db.login(mail,h));
+ if(!r.user){$('eAuth').textContent=r.error&&r.error!=='red'?r.error:'No se ha podido conectar.';return}
+ user=r.user;store.set('acc_session',user);$('dlg').close();$('aPass').value='';$('eAuth').textContent='';cuentaUI();toast('Hola, '+user.nombre.split(' ')[0]+'.');
+});
+$('hist').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const x=histCache[+b.dataset.r];if(!x)return;
+ st={port:x.port,vert:x.vert,estilo:x.estilo};$('fNom').value=x.nom;$('fFecha').value=x.fecha;$('fTiempo').value=x.tiempo;vista('crear');render();scrollTo({top:0,behavior:'smooth'})};
+
+$('fFecha').max=hoy();$('fFecha').value=hoy();
+$('demo').hidden=REMOTO;
+render();cuentaUI();
+try{document.fonts.ready.then(preview)}catch(e){}
+ruta();
+}
+</script>
+</body>
+</html>
