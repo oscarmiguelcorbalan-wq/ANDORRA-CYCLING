@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Andorra Cycling Collection</title>
-<meta name="description" content="Web de pedidos para personalizar un souvenir de relieve 3D de un puerto de montaña ciclista. El cliente elige puerto y vertiente, escribe su nombre, la fecha y su tiempo, y ve al momento la placa grabada. Puede entrar con una cuenta para guardar un historial de sus placas o pedir como invitado. Placa blanca con letras negras.">
+<meta name="description" content="Souvenirs en relleu 3D dels ports de muntanya d'Andorra, amb una placa gravada amb el teu nom, la data i el teu temps. Tria el port, escriu les teves dades i mira com queda abans de demanar-lo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +24,9 @@ nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
 nav button,.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-weight:600}
 nav button{background:transparent;color:#f3f3f1;border-color:#3a3c40}
 nav button[aria-current=true]{background:#f3f3f1;color:var(--dark)}
+.idi{display:flex;gap:2px}.idi button{width:38px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:6px}
+.idi svg{width:27px;height:18.4px;border-radius:3px;display:block;opacity:.72;transition:opacity .15s}.idi button:hover svg{opacity:1}.idi button[aria-pressed=true] svg{opacity:1;box-shadow:0 0 0 2px var(--dark),0 0 0 4px #f3f3f1}
+@media(max-width:700px){.bar{gap:10px 8px}.logo{font-size:17px;gap:8px;flex:1 1 auto}.logo svg{width:28px;height:28px}.idi{margin-inline-start:auto}.idi{gap:0}.idi button{width:30px;height:36px}.idi svg{width:22px;height:15px}nav{order:3;width:100%;margin:0;justify-content:flex-end}nav button{padding:0 11px;font-size:15px}}
 .btn{background:var(--red);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -108,16 +111,22 @@ pre,.scroll{overflow-x:auto}
  <div class="bar">
   <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#f3f3f1"/><path d="M4 26 L12 14 L17 20 L23 9 L30 26Z" fill="#cfd0d2"/><path d="M5 25 C10 22 12 17 16 19 S22 12 28 11" stroke="#e3241b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Andorra Cycling Collection</div>
   <nav>
-   <button id="nCrear" aria-current="true">Crear placa</button>
-   <button id="nHist">Mi historial</button>
+   <button id="nCrear" aria-current="true">Crea la placa</button>
+   <button id="nHist">El meu historial</button>
    <button id="nAdmin" hidden>Pedidos (interno)</button>
-   <button id="nCuenta">Entrar</button>
+   <button id="nCuenta">Entra</button>
   </nav>
+  <div class="idi" id="idi" role="group" aria-label="Idioma">
+   <button type="button" data-i="ca" lang="ca" aria-label="Català" title="Català" aria-pressed="true"><svg viewBox="0 0 25 17" aria-hidden="true"><rect width="8.2" height="17" fill="#10069f"/><rect x="8" width="9" height="17" fill="#fedd00"/><rect x="16.8" width="8.2" height="17" fill="#d50032"/><path d="M10.4 5.2h4.2v4.4q0 2-2.1 2.7-2.1-.7-2.1-2.7z" fill="#c6302b" stroke="#8a5a1c" stroke-width=".5"/></svg></button>
+   <button type="button" data-i="es" lang="es" aria-label="Castellano" title="Castellano" aria-pressed="false"><svg viewBox="0 0 25 17" aria-hidden="true"><rect width="25" height="17" fill="#aa151b"/><rect y="4.25" width="25" height="8.5" fill="#f1bf00"/></svg></button>
+   <button type="button" data-i="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false"><svg viewBox="0 0 25 17" aria-hidden="true"><rect width="8.4" height="17" fill="#000091"/><rect x="8.33" width="8.4" height="17" fill="#fff"/><rect x="16.66" width="8.34" height="17" fill="#e1000f"/></svg></button>
+   <button type="button" data-i="en" lang="en" aria-label="English" title="English" aria-pressed="false"><svg viewBox="0 0 25 17" aria-hidden="true"><rect width="25" height="17" fill="#012169"/><path d="M0 0L25 17M25 0L0 17" stroke="#fff" stroke-width="3.4"/><path d="M0 0L25 17M25 0L0 17" stroke="#c8102e" stroke-width="1.3"/><path d="M12.5 0V17M0 8.5H25" stroke="#fff" stroke-width="5.6"/><path d="M12.5 0V17M0 8.5H25" stroke="#c8102e" stroke-width="3.2"/></svg></button>
+  </div>
  </div>
 </header>
 <section class="hero"><div>
- <h1>Tu puerto, tu tiempo, grabado</h1>
- <p>Relieve 3D del puerto con la carretera en rojo, una chincheta en la salida, la bandera a cuadros en la llegada y una placa con tu nombre, la fecha y tu crono. Elige, escribe y mira cómo queda antes de pedirlo.</p>
+ <h1>El teu port, el teu temps, gravat</h1>
+ <p>Relleu 3D del port amb la carretera en vermell, una xinxeta a la sortida, la bandera de quadres a l'arribada i una placa amb el teu nom, la data i el teu temps. Tria, escriu i mira com queda abans de demanar-lo.</p>
 </div></section>
 
 <main>
@@ -125,37 +134,37 @@ pre,.scroll{overflow-x:auto}
   <div class="grid">
    <div>
     <div class="panel">
-     <h2 class="step"><b>1</b>Elige el puerto</h2>
+     <h2 class="step"><b>1</b>Tria el port</h2>
      <div class="ports" id="ports"></div>
      <div id="vertWrap">
-      <label>Vertiente</label>
+      <label>Vessant</label>
       <div class="seg" id="verts"></div>
      </div>
     </div>
     <div class="panel">
-     <h2 class="step"><b>2</b>Tus datos</h2>
-     <label for="fNom">Nombre del ciclista</label>
+     <h2 class="step"><b>2</b>Les teves dades</h2>
+     <label for="fNom">Nom del ciclista</label>
      <input id="fNom" maxlength="22" autocomplete="name" placeholder="Joan García">
-     <p class="hint" id="cNom">Máximo 22 caracteres. Se graba en mayúsculas.</p>
+     <p class="hint" id="cNom">Màxim 22 caràcters. Es grava en majúscules.</p>
      <div class="row">
-      <div><label for="fFecha">Fecha</label><input id="fFecha" type="date"></div>
-      <div><label for="fTiempo">Tiempo</label><input id="fTiempo" inputmode="numeric" placeholder="00:42:35" maxlength="8"></div>
+      <div><label for="fFecha">Data</label><input id="fFecha" type="date"></div>
+      <div><label for="fTiempo">Temps</label><input id="fTiempo" inputmode="numeric" placeholder="00:42:35" maxlength="8"></div>
      </div>
-     <p class="hint">Tiempo en horas, minutos y segundos: 00:42:35.</p>
+     <p class="hint">Temps en hores, minuts i segons: 00:42:35.</p>
      <p class="err" id="eForm"></p>
     </div>
    </div>
 
    <div class="pv">
     <div class="panel">
-     <div class="photo"><img id="foto" alt="" width="800" height="800"><div class="sobre" id="sobre" aria-hidden="true"></div><canvas id="lienzo" tabindex="-1" role="img" aria-label="Souvenir en 3D. Con las flechas del teclado se gira."></canvas><span class="note" id="nota"></span><button type="button" class="note gira" id="bGira" hidden></button><span class="note pista" id="pista" hidden>Arrastra para girar · dos dedos para acercar</span></div>
+     <div class="photo"><img id="foto" alt="" width="800" height="800"><div class="sobre" id="sobre" aria-hidden="true"></div><canvas id="lienzo" tabindex="-1" role="img" aria-label="Souvenir en 3D. Es gira amb les fletxes del teclat."></canvas><span class="note" id="nota"></span><button type="button" class="note gira" id="bGira" hidden></button><span class="note pista" id="pista" hidden>Arrossega per girar · dos dits per apropar</span></div>
      <div class="plate" id="plate"></div>
-     <div class="cap"><span>Vista previa de tu placa · 100 × 34 mm</span><span id="capPort"></span></div>
-     <p class="precio"><b>50 €</b> Envío gratis en Andorra. Resto del mundo, gastos de envío aparte.</p>
-     <label class="check"><input type="checkbox" id="ok"> He revisado nombre, fecha y tiempo y quiero la placa así.</label>
+     <div class="cap"><span>Vista prèvia de la teva placa · 100 × 34 mm</span><span id="capPort"></span></div>
+     <p class="precio"><b id="precio">50 €</b> Enviament gratuït a Andorra. Resta del món, despeses d'enviament a part.</p>
+     <label class="check"><input type="checkbox" id="ok"> He revisat el nom, la data i el temps i vull la placa així.</label>
      <div class="actions">
-      <button class="btn" id="bPedir" disabled>Solicitar pedido · 50 €</button>
-      <button class="btn ghost" id="bGuardar">Guardar en mi historial</button>
+      <button class="btn" id="bPedir" disabled>Fes la comanda · 50 €</button>
+      <button class="btn ghost" id="bGuardar">Desa al meu historial</button>
      </div>
      <p class="hint" id="hGuest"></p>
     </div>
@@ -164,12 +173,12 @@ pre,.scroll{overflow-x:auto}
  </div>
 
  <div id="vHist" hidden>
-  <h2 class="cond" style="font-size:38px;margin-bottom:6px">Mi historial</h2>
+  <h2 class="cond" style="font-size:38px;margin-bottom:6px">El meu historial</h2>
   <p class="hint" id="hHist" style="margin-bottom:18px"></p>
   <div class="hist" id="hist"></div>
  </div>
 
- <div id="vAdmin" hidden>
+ <div id="vAdmin" lang="es" hidden>
   <h2 class="cond" style="font-size:38px">Control interno de pedidos</h2>
   <p class="hint" style="margin-bottom:16px">Solo para ti. La ubicación sale de la zona horaria y el idioma del dispositivo del cliente.</p>
   <form id="fClave" class="panel" hidden style="max-width:420px">
@@ -200,60 +209,60 @@ pre,.scroll{overflow-x:auto}
 </main>
 
 <dialog id="dlg"><form class="dlg" id="fAuth" method="dialog">
- <h2>Tu cuenta</h2>
- <p class="hint">Con cuenta guardas el historial de todas tus placas y puedes repetirlas. También puedes pedir sin cuenta.</p>
- <div class="tabs"><button type="button" id="tEnt" aria-pressed="true">Entrar</button><button type="button" id="tReg" aria-pressed="false">Crear cuenta</button></div>
- <div id="regOnly" hidden><label for="aNom">Nombre</label><input id="aNom" autocomplete="name"></div>
- <label for="aMail">Correo</label><input id="aMail" type="email" autocomplete="email" required>
- <label for="aPass">Contraseña</label><input id="aPass" type="password" autocomplete="current-password" minlength="6" required>
+ <h2>El teu compte</h2>
+ <p class="hint">Amb un compte deses l'historial de totes les teves plaques i les pots repetir. També pots fer la comanda sense compte.</p>
+ <div class="tabs"><button type="button" id="tEnt" aria-pressed="true">Entra</button><button type="button" id="tReg" aria-pressed="false">Crea un compte</button></div>
+ <div id="regOnly" hidden><label for="aNom">Nom</label><input id="aNom" autocomplete="name"></div>
+ <label for="aMail">Correu electrònic</label><input id="aMail" type="email" autocomplete="email" required>
+ <label for="aPass">Contrasenya</label><input id="aPass" type="password" autocomplete="current-password" minlength="6" required>
  <p class="err" id="eAuth"></p>
- <div class="actions"><button class="btn" id="bAuth" type="submit">Entrar</button><button class="btn ghost" type="button" id="bCerrar">Seguir sin cuenta</button></div>
+ <div class="actions"><button class="btn" id="bAuth" type="submit">Entra</button><button class="btn ghost" type="button" id="bCerrar">Continua sense compte</button></div>
 </form></dialog>
 
 <dialog id="dlgOut"><div class="dlg">
  <h2 id="oNom"></h2><p class="hint" id="oMail"></p>
- <div class="actions"><button class="btn ghost" id="bSalir">Cerrar sesión</button><button class="btn" id="bVolver">Volver</button></div>
+ <div class="actions"><button class="btn ghost" id="bSalir">Tanca la sessió</button><button class="btn" id="bVolver">Torna</button></div>
 </div></dialog>
 
 <dialog id="dlgPago"><form class="dlg" id="fPago" method="dialog">
- <h2>Entrega y pago</h2>
- <p class="hint">Pedido <b id="pRef"></b> · Importe <b id="pImp"></b></p>
+ <h2>Lliurament i pagament</h2>
+ <p class="hint">Comanda <b id="pRef"></b> · Import <b id="pImp"></b></p>
  <fieldset style="border:0;padding:0;margin:0">
-  <legend style="font-weight:700;margin-top:10px">Dirección de entrega</legend>
-  <label for="eDest">Nombre y apellidos</label><input id="eDest" autocomplete="name" maxlength="60">
-  <label for="ePais">País</label><select id="ePais"><option>Andorra</option><option>España</option><option>Francia</option><option>Portugal</option><option>Italia</option><option>Alemania</option><option>Bélgica</option><option>Países Bajos</option><option>Suiza</option><option>Reino Unido</option><option>Argentina</option><option value="otro">Otro país…</option></select>
-  <div id="eOtroW" hidden><label for="eOtro">¿Qué país?</label><input id="eOtro" maxlength="40" autocomplete="country-name"></div>
-  <label for="eCalle">Calle, número y piso</label><input id="eCalle" maxlength="100" autocomplete="street-address">
-  <div class="row"><div><label for="eCp">Código postal</label><input id="eCp" maxlength="12" autocomplete="postal-code" placeholder="AD500"></div><div><label for="ePob">Población</label><input id="ePob" maxlength="60" autocomplete="address-level2"></div></div>
+  <legend style="font-weight:700;margin-top:10px">Adreça de lliurament</legend>
+  <label for="eDest">Nom i cognoms</label><input id="eDest" autocomplete="name" maxlength="60">
+  <label for="ePais">País</label><select id="ePais"><option value="Andorra">Andorra</option><option value="España">Espanya</option><option value="Francia">França</option><option value="Portugal">Portugal</option><option value="Italia">Itàlia</option><option value="Alemania">Alemanya</option><option value="Bélgica">Bèlgica</option><option value="Países Bajos">Països Baixos</option><option value="Suiza">Suïssa</option><option value="Reino Unido">Regne Unit</option><option value="Argentina">Argentina</option><option value="otro">Un altre país…</option></select>
+  <div id="eOtroW" hidden><label for="eOtro">Quin país?</label><input id="eOtro" maxlength="40" autocomplete="country-name"></div>
+  <label for="eCalle">Carrer, número i pis</label><input id="eCalle" maxlength="100" autocomplete="street-address">
+  <div class="row"><div><label for="eCp">Codi postal</label><input id="eCp" maxlength="12" autocomplete="postal-code" placeholder="AD500"></div><div><label for="ePob">Població</label><input id="ePob" maxlength="60" autocomplete="address-level2"></div></div>
   <p class="hint" id="eEnv" role="status" style="font-weight:600"></p>
  </fieldset>
- <p style="font-weight:700;margin:14px 0 0">Pago con Bizum</p>
- <p id="pGratis" hidden style="font-weight:600;margin:12px 0">Con tu cupón el souvenir es gratis: no hace falta Bizum.</p>
+ <p style="font-weight:700;margin:14px 0 0">Pagament amb Bizum</p>
+ <p id="pGratis" hidden style="font-weight:600;margin:12px 0">Amb el teu cupó el souvenir és gratuït: no cal fer cap Bizum.</p>
  <ol id="pPasos" style="padding-inline-start:20px;margin:12px 0">
-  <li>Abre Bizum en la app de tu banco.</li>
-  <li>Envía el importe al <b id="pNum"></b>.</li>
-  <li>En el concepto escribe <b id="pCon"></b>.</li>
+  <li>Obre Bizum a l'app del teu banc.</li>
+  <li>Envia l'import al <b id="pNum"></b>.</li>
+  <li>Al concepte escriu-hi <b id="pCon"></b>.</li>
  </ol>
- <label for="pTel">Tu teléfono (el del Bizum)</label>
+ <label for="pTel">El teu telèfon (el del Bizum)</label>
  <div style="display:flex;gap:8px">
   <span id="pPre" style="flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-weight:600"><svg width="22" height="15" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#10069f"/><rect x="1" width="1" height="2" fill="#fedd00"/><rect x="2" width="1" height="2" fill="#d50032"/></svg>+376</span>
   <input id="pTel" inputmode="tel" autocomplete="tel-national" placeholder="612 345" maxlength="11">
  </div>
- <label for="pCup">Cupón de descuento (opcional)</label>
- <div style="display:flex;gap:8px"><input id="pCup" inputmode="numeric" maxlength="6" placeholder="10000"><button class="btn ghost" type="button" id="bCup" style="flex:none">Aplicar</button></div>
+ <label for="pCup">Cupó de descompte (opcional)</label>
+ <div style="display:flex;gap:8px"><input id="pCup" inputmode="numeric" maxlength="6" placeholder="10000"><button class="btn ghost" type="button" id="bCup" style="flex:none">Aplica</button></div>
  <p class="hint" id="hCup"></p>
- <label for="pMail">Tu correo (para la confirmación)</label>
+ <label for="pMail">El teu correu (per a la confirmació)</label>
  <input id="pMail" type="email" autocomplete="email">
  <p class="err" id="ePago"></p>
- <div class="actions"><button class="btn" type="submit" id="bPagar">Ya he enviado el Bizum</button><button class="btn ghost" type="button" id="bPagoX">Cancelar</button></div>
- <p class="hint">Revisamos el Bizum a mano y te confirmamos el pedido.</p>
+ <div class="actions"><button class="btn" type="submit" id="bPagar">Ja he enviat el Bizum</button><button class="btn ghost" type="button" id="bPagoX">Cancel·la</button></div>
+ <p class="hint">Revisem el Bizum manualment i et confirmem la comanda.</p>
 </form></dialog>
 
 <dialog id="dlgAviso"><div class="dlg">
- <h2>Pedido recibido</h2>
+ <h2>Comanda rebuda</h2>
  <p class="hint" id="avisoTxt"></p>
  <pre id="aviso" style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.5 Barlow,sans-serif"></pre>
- <div class="actions"><button class="btn" id="bAvisoOk">Entendido</button></div>
+ <div class="actions"><button class="btn" id="bAvisoOk">Entesos</button></div>
 </div></dialog>
 
 <div class="toast" id="toast" role="status"></div>
@@ -285,18 +294,32 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let st={port:'ordino',vert:'montaup'};
 let user=store.get('acc_session',null);
+// ===== Idiomas: la clave es el texto en castellano; [catalán, francés, inglés] =====
+const TXT={"Crear placa":["Crea la placa","Créer","Create plaque"],"Mi historial":["El meu historial","Historique","My history"],"Entrar":["Entra","Connexion","Log in"],"Tu puerto, tu tiempo, grabado":["El teu port, el teu temps, gravat","Votre col, votre temps, gravés","Your climb, your time, engraved"],"Relieve 3D del puerto con la carretera en rojo, una chincheta en la salida, la bandera a cuadros en la llegada y una placa con tu nombre, la fecha y tu crono. Elige, escribe y mira cómo queda antes de pedirlo.":["Relleu 3D del port amb la carretera en vermell, una xinxeta a la sortida, la bandera de quadres a l'arribada i una placa amb el teu nom, la data i el teu temps. Tria, escriu i mira com queda abans de demanar-lo.","Relief 3D du col avec la route en rouge, une punaise au départ, le drapeau à damier à l'arrivée et une plaque avec votre nom, la date et votre chrono. Choisissez, écrivez et voyez le résultat avant de commander.","3D relief of the climb with the road in red, a pin at the start, a chequered flag at the finish and a plaque with your name, the date and your time. Choose, type and see how it looks before you order."],"Elige el puerto":["Tria el port","Choisissez le col","Choose your climb"],"Vertiente":["Vessant","Versant","Side"],"Tus datos":["Les teves dades","Vos données","Your details"],"Nombre del ciclista":["Nom del ciclista","Nom du cycliste","Cyclist's name"],"Fecha":["Data","Date","Date"],"Tiempo":["Temps","Temps","Time"],"Tiempo en horas, minutos y segundos: 00:42:35.":["Temps en hores, minuts i segons: 00:42:35.","Temps en heures, minutes et secondes : 00:42:35.","Time in hours, minutes and seconds: 00:42:35."],"Arrastra para girar · dos dedos para acercar":["Arrossega per girar · dos dits per apropar","Glissez pour tourner · deux doigts pour zoomer","Drag to rotate · pinch to zoom"],"Souvenir en 3D. Con las flechas del teclado se gira.":["Souvenir en 3D. Es gira amb les fletxes del teclat.","Souvenir en 3D. Utilisez les flèches du clavier pour le tourner.","3D souvenir. Use the arrow keys to rotate it."],"Vista previa de tu placa · 100 × 34 mm":["Vista prèvia de la teva placa · 100 × 34 mm","Aperçu de votre plaque · 100 × 34 mm","Preview of your plaque · 100 × 34 mm"],"Envío gratis en Andorra. Resto del mundo, gastos de envío aparte.":["Enviament gratuït a Andorra. Resta del món, despeses d'enviament a part.","Livraison gratuite en Andorre. Reste du monde, frais de port en sus.","Free delivery in Andorra. Rest of the world, shipping charged separately."],"He revisado nombre, fecha y tiempo y quiero la placa así.":["He revisat el nom, la data i el temps i vull la placa així.","J'ai vérifié le nom, la date et le temps, et je veux la plaque ainsi.","I've checked the name, date and time and want the plaque like this."],"Solicitar pedido":["Fes la comanda","Commander","Place order"],"Guardar en mi historial":["Desa al meu historial","Enregistrer dans mon historique","Save to my history"],"Tu cuenta":["El teu compte","Votre compte","Your account"],"Con cuenta guardas el historial de todas tus placas y puedes repetirlas. También puedes pedir sin cuenta.":["Amb un compte deses l'historial de totes les teves plaques i les pots repetir. També pots fer la comanda sense compte.","Avec un compte, vous gardez l'historique de toutes vos plaques et pouvez les recommander. Vous pouvez aussi commander sans compte.","With an account you keep a history of all your plaques and can reorder them. You can also order without an account."],"Crear cuenta":["Crea un compte","Créer un compte","Create account"],"Nombre":["Nom","Nom","Name"],"Correo":["Correu electrònic","E-mail","Email"],"Contraseña":["Contrasenya","Mot de passe","Password"],"Seguir sin cuenta":["Continua sense compte","Continuer sans compte","Continue without account"],"Cerrar sesión":["Tanca la sessió","Se déconnecter","Log out"],"Volver":["Torna","Retour","Back"],"Entrega y pago":["Lliurament i pagament","Livraison et paiement","Delivery and payment"],"Pedido":["Comanda","Commande","Order"],"· Importe":["· Import","· Montant","· Amount"],"Dirección de entrega":["Adreça de lliurament","Adresse de livraison","Delivery address"],"Nombre y apellidos":["Nom i cognoms","Nom et prénom","Full name"],"País":["País","Pays","Country"],"Andorra":["Andorra","Andorre","Andorra"],"España":["Espanya","Espagne","Spain"],"Francia":["França","France","France"],"Portugal":["Portugal","Portugal","Portugal"],"Italia":["Itàlia","Italie","Italy"],"Alemania":["Alemanya","Allemagne","Germany"],"Bélgica":["Bèlgica","Belgique","Belgium"],"Países Bajos":["Països Baixos","Pays-Bas","Netherlands"],"Suiza":["Suïssa","Suisse","Switzerland"],"Reino Unido":["Regne Unit","Royaume-Uni","United Kingdom"],"Argentina":["Argentina","Argentine","Argentina"],"Otro país…":["Un altre país…","Autre pays…","Another country…"],"¿Qué país?":["Quin país?","Quel pays ?","Which country?"],"Calle, número y piso":["Carrer, número i pis","Rue, numéro et étage","Street, number and flat"],"Código postal":["Codi postal","Code postal","Postcode"],"Población":["Població","Ville","Town"],"Pago con Bizum":["Pagament amb Bizum","Paiement par Bizum","Pay with Bizum"],"Con tu cupón el souvenir es gratis: no hace falta Bizum.":["Amb el teu cupó el souvenir és gratuït: no cal fer cap Bizum.","Avec votre coupon, le souvenir est gratuit : pas besoin de Bizum.","With your coupon the souvenir is free: no Bizum needed."],"Abre Bizum en la app de tu banco.":["Obre Bizum a l'app del teu banc.","Ouvrez Bizum dans l'application de votre banque.","Open Bizum in your bank's app."],"Envía el importe al":["Envia l'import al","Envoyez le montant au","Send the amount to"],"En el concepto escribe":["Al concepte escriu-hi","Dans le motif, écrivez","As the reference, enter"],"Tu teléfono (el del Bizum)":["El teu telèfon (el del Bizum)","Votre téléphone (celui de Bizum)","Your phone (the Bizum one)"],"Cupón de descuento (opcional)":["Cupó de descompte (opcional)","Coupon de réduction (facultatif)","Discount coupon (optional)"],"Aplicar":["Aplica","Appliquer","Apply"],"Tu correo (para la confirmación)":["El teu correu (per a la confirmació)","Votre e-mail (pour la confirmation)","Your email (for confirmation)"],"Ya he enviado el Bizum":["Ja he enviat el Bizum","J'ai envoyé le Bizum","I've sent the Bizum"],"Cancelar":["Cancel·la","Annuler","Cancel"],"Revisamos el Bizum a mano y te confirmamos el pedido.":["Revisem el Bizum manualment i et confirmem la comanda.","Nous vérifions le Bizum manuellement et vous confirmons la commande.","We check the Bizum by hand and confirm your order."],"Pedido recibido":["Comanda rebuda","Commande reçue","Order received"],"Entendido":["Entesos","Compris","Got it"],"Tu nombre":["El teu nom","Votre nom","Your name"],"DD.MM.AAAA":["DD.MM.AAAA","JJ.MM.AAAA","DD.MM.YYYY"],"Placa blanca con {0}":["Placa blanca amb {0}","Plaque blanche avec {0}","White plaque with {0}"],"Así quedará el tuyo":["Així quedarà el teu","Voici le vôtre","This is yours"],"Ejemplo":["Exemple","Exemple","Example"],"↻ Girar en 3D":["↻ Gira en 3D","↻ Tourner en 3D","↻ Rotate in 3D"],"Cargando…":["Carregant…","Chargement…","Loading…"],"Escribe el nombre del ciclista.":["Escriu el nom del ciclista.","Écrivez le nom du cycliste.","Enter the cyclist's name."],"El nombre no cabe: máximo 22 caracteres.":["El nom no hi cap: màxim 22 caràcters.","Le nom est trop long : 22 caractères maximum.","The name doesn't fit: 22 characters maximum."],"Indica la fecha de la subida.":["Indica la data de la pujada.","Indiquez la date de la montée.","Enter the date of the climb."],"La fecha no puede ser futura.":["La data no pot ser futura.","La date ne peut pas être dans le futur.","The date can't be in the future."],"El tiempo debe ser hh:mm:ss, por ejemplo 00:42:35.":["El temps ha de ser hh:mm:ss, per exemple 00:42:35.","Le temps doit être hh:mm:ss, par exemple 00:42:35.","The time must be hh:mm:ss, for example 00:42:35."],"Próximamente":["Properament","Bientôt","Coming soon"],"{0} vertientes":["{0} vessants","{0} versants","{0} sides"],"Máximo 22 caracteres. ":["Màxim 22 caràcters. ","22 caractères maximum. ","22 characters maximum. "],"Se graba en mayúsculas.":["Es grava en majúscules.","Gravé en majuscules.","Engraved in capitals."],"Sesión iniciada como {0}. Tus placas se guardan en tu historial.":["Sessió iniciada com a {0}. Les teves plaques es desen al teu historial.","Connecté en tant que {0}. Vos plaques sont enregistrées dans votre historique.","Logged in as {0}. Your plaques are saved in your history."],"Sin cuenta también puedes pedir; con cuenta tendrás tu historial.":["Sense compte també pots fer la comanda; amb compte tindràs el teu historial.","Vous pouvez commander sans compte ; avec un compte, vous aurez votre historique.","You can order without an account; with one you'll have your history."],"Entrar para guardar":["Entra per desar","Se connecter pour enregistrer","Log in to save"],"No se ha podido conectar. Inténtalo de nuevo.":["No s'ha pogut connectar. Torna-ho a provar.","Connexion impossible. Réessayez.","Couldn't connect. Please try again."],"Entra o crea una cuenta para ver el historial de tus placas.":["Entra o crea un compte per veure l'historial de les teves plaques.","Connectez-vous ou créez un compte pour voir l'historique de vos plaques.","Log in or create an account to see your plaque history."],"Entrar o crear cuenta":["Entra o crea un compte","Se connecter ou créer un compte","Log in or sign up"],"{0} placa":["{0} placa","{0} plaque","{0} plaque"],"{0} placas":["{0} plaques","{0} plaques","{0} plaques"],"Abrir y editar":["Obre i edita","Ouvrir et modifier","Open and edit"],"Aún no tienes placas guardadas.":["Encara no tens plaques desades.","Vous n'avez pas encore de plaques enregistrées.","You don't have any saved plaques yet."],"Borrador":["Esborrany","Brouillon","Draft"],"Gratis con cupón":["Gratis amb cupó","Gratuit avec coupon","Free with coupon"],"Bizum pendiente de verificar":["Bizum pendent de verificar","Bizum à vérifier","Bizum awaiting check"],"Bizum recibido":["Bizum rebut","Bizum reçu","Bizum received"],"Envío gratis.":["Enviament gratuït.","Livraison gratuite.","Free delivery."],"Gastos de envío aparte: te escribiremos con el importe antes de enviarlo.":["Despeses d'enviament a part: t'escriurem amb l'import abans d'enviar-lo.","Frais de port en sus : nous vous écrirons avec le montant avant l'envoi.","Shipping charged separately: we'll email you the cost before sending it."],"Confirmar pedido":["Confirma la comanda","Confirmer la commande","Confirm order"]," (antes {0}, cupón {1})":[" (abans {0}, cupó {1})"," (au lieu de {0}, coupon {1})"," (was {0}, coupon {1})"],"Comprobando…":["S'està comprovant…","Vérification…","Checking…"],"Cupón aplicado: {0} % de descuento.":["Cupó aplicat: {0} % de descompte.","Coupon appliqué : {0} % de réduction.","Coupon applied: {0}% off."],"Completa la dirección de entrega.":["Completa l'adreça de lliurament.","Complétez l'adresse de livraison.","Please complete the delivery address."],"Escribe tu teléfono de Bizum.":["Escriu el teu telèfon de Bizum.","Écrivez votre téléphone Bizum.","Enter your Bizum phone number."],"Escribe un correo válido para la confirmación.":["Escriu un correu vàlid per a la confirmació.","Écrivez un e-mail valide pour la confirmation.","Enter a valid email for the confirmation."],"Enviando pedido…":["S'està enviant la comanda…","Envoi de la commande…","Sending order…"],"No se ha podido enviar. Inténtalo de nuevo.":["No s'ha pogut enviar. Torna-ho a provar.","Envoi impossible. Réessayez.","Couldn't send it. Please try again."],"Te hemos enviado la confirmación a {0}.":["T'hem enviat la confirmació a {0}.","Nous vous avons envoyé la confirmation à {0}.","We've sent the confirmation to {0}."],"Pedido {0}":["Comanda {0}","Commande {0}","Order {0}"],"Importe: {0}":["Import: {0}","Montant : {0}","Amount: {0}"]," (cupón {0})":[" (cupó {0})"," (coupon {0})"," (coupon {0})"],"Gratis con tu cupón.":["Gratis amb el teu cupó.","Gratuit avec votre coupon.","Free with your coupon."],"Bizum al {0} con el concepto {1}.":["Bizum al {0} amb el concepte {1}.","Bizum au {0} avec le motif {1}.","Bizum to {0} with reference {1}."],"Envío gratis en Andorra.":["Enviament gratuït a Andorra.","Livraison gratuite en Andorre.","Free delivery in Andorra."],"Gastos de envío aparte: te escribiremos con el importe.":["Despeses d'enviament a part: t'escriurem amb l'import.","Frais de port en sus : nous vous écrirons avec le montant.","Shipping charged separately: we'll email you the cost."],"Guardada en tu historial.":["Desada al teu historial.","Enregistrée dans votre historique.","Saved to your history."],"Sesión cerrada.":["Sessió tancada.","Session fermée.","Logged out."],"Revisa el correo.":["Revisa el correu.","Vérifiez l'e-mail.","Check the email address."],"La contraseña necesita al menos 6 caracteres.":["La contrasenya necessita almenys 6 caràcters.","Le mot de passe doit avoir au moins 6 caractères.","The password needs at least 6 characters."],"Un momento…":["Un moment…","Un instant…","One moment…"],"Escribe tu nombre.":["Escriu el teu nom.","Écrivez votre nom.","Enter your name."],"No se ha podido conectar.":["No s'ha pogut connectar.","Connexion impossible.","Couldn't connect."],"Hola, {0}.":["Hola, {0}.","Bonjour, {0}.","Hello, {0}."],"Ese cupón no existe.":["Aquest cupó no existeix.","Ce coupon n'existe pas.","That coupon doesn't exist."],"Ese cupón ya no está activo.":["Aquest cupó ja no està actiu.","Ce coupon n'est plus actif.","That coupon is no longer active."],"Ese cupón ha caducado.":["Aquest cupó ha caducat.","Ce coupon a expiré.","That coupon has expired."],"Ese cupón ya se ha usado.":["Aquest cupó ja s'ha fet servir.","Ce coupon a déjà été utilisé.","That coupon has already been used."],"Ya existe una cuenta con ese correo. Entra con ella.":["Ja hi ha un compte amb aquest correu. Entra-hi.","Un compte existe déjà avec cet e-mail. Connectez-vous.","There's already an account with that email. Please log in."],"Correo o contraseña incorrectos.":["Correu o contrasenya incorrectes.","E-mail ou mot de passe incorrect.","Wrong email or password."],"Sesión caducada. Vuelve a entrar.":["Sessió caducada. Torna a entrar.","Session expirée. Reconnectez-vous.","Session expired. Please log in again."],"Faltan datos.":["Falten dades.","Données manquantes.","Some details are missing."],"Puerto o acabado no válido.":["Port o acabat no vàlid.","Col ou finition non valide.","Invalid climb or finish."],"Revisa el nombre.":["Revisa el nom.","Vérifiez le nom.","Check the name."],"Revisa el tiempo.":["Revisa el temps.","Vérifiez le temps.","Check the time."],"Revisa el teléfono y el correo.":["Revisa el telèfon i el correu.","Vérifiez le téléphone et l'e-mail.","Check the phone and email."],"¡Hola! Tienes un {0} % de descuento en tu souvenir de Andorra Cycling Collection. Usa el cupón {1} al pagar (válido para un solo pedido)":["Hola! Tens un {0} % de descompte en el teu souvenir d'Andorra Cycling Collection. Fes servir el cupó {1} en pagar (vàlid per a una sola comanda)","Bonjour ! Vous avez {0} % de réduction sur votre souvenir Andorra Cycling Collection. Utilisez le coupon {1} au moment du paiement (valable pour une seule commande)","Hi! You have {0}% off your Andorra Cycling Collection souvenir. Use coupon {1} at checkout (valid for one order only)"]," antes del {0}":[" abans del {0}"," avant le {0}"," before {0}"]};
+const IDI=['ca','es','fr','en'];
+let idi=new URLSearchParams(location.search).get('lang');if(!IDI.includes(idi))idi=store.get('acc_idioma','ca');if(!IDI.includes(idi))idi='ca';
+const T=(k,...a)=>{const f=TXT[k],t=f&&idi!=='es'?f[{ca:0,fr:1,en:2}[idi]]:k;return a.length?t.replace(/\{(\d)\}/g,(m,n)=>a[n]):t};
+function desde(n,may){let t=idi==='es'?'desde '+n:idi==='fr'?'depuis '+n:idi==='en'?'from '+n:/^El /.test(n)?'des del '+n.slice(3):/^Pas /.test(n)?'des del '+n:/^Rotonda/.test(n)?'des de la '+n:/^[AEIOUÀÈÉÍÒÓÚ]/.test(n)?"des d'"+n:'des de '+n;return may?t[0].toUpperCase()+t.slice(1):t}
+const FIJOS=[];
+{const inv={};for(const k in TXT)inv[TXT[k][0]]??=k;Object.assign(inv,{});
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.data.trim();if(inv[t]&&!n.parentElement.closest('#vAdmin,script,style,.idi'))FIJOS.push([n,t,inv[t],n.data])}
+ document.querySelectorAll('[aria-label]').forEach(e=>{const t=e.getAttribute('aria-label');if(inv[t]&&!e.closest('#vAdmin,.idi'))FIJOS.push([e,t,inv[t],null])})}
+function traduce(){document.documentElement.lang=idi;
+ for(const[n,t,k,d]of FIJOS)d===null?n.setAttribute('aria-label',T(k)):n.data=d.replace(t,()=>T(k));
+ document.querySelectorAll('.idi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===idi));
+ $('precio').textContent=fmt(+CONFIG.precio);$('bPedir').textContent=T('Solicitar pedido')+' · '+fmt(+CONFIG.precio)}
 
 function fechaTxt(v){if(!v)return'';const[y,m,d]=v.split('-');return d+'.'+m+'.'+y}
 function tiempoOk(t){return /^\d{2}:[0-5]\d:[0-5]\d$/.test(t)}
 
 function plateSVG(o,sinFondo){
  const p=PORTS.find(x=>x.id===o.port),v=p.verts.find(x=>x.id===o.vert);
- const nom=esc((o.nom||'TU NOMBRE').toLocaleUpperCase('es'));
- const fe=esc(fechaTxt(o.fecha)||'DD.MM.AAAA'),ti=esc(o.tiempo||'00:00:00');
+ const nom=esc((o.nom||T('Tu nombre')).toLocaleUpperCase('es'));
+ const fe=esc(fechaTxt(o.fecha)||T('DD.MM.AAAA')),ti=esc(o.tiempo||'00:00:00');
  const F='font-family="Barlow Condensed, Barlow, sans-serif"';
  const nsz=nom.length>18?26:nom.length>14?30:34;
  const fit=m=>`class="nm" data-max="${m}"`;
- return `<svg viewBox="0 0 500 170" role="img" aria-label="Placa blanca con ${nom}">
+ return `<svg viewBox="0 0 500 170" role="img" aria-label="${T('Placa blanca con {0}',nom)}">
   ${sinFondo?'':'<rect x="1" y="1" width="498" height="168" rx="8" fill="#fff" stroke="#b9bcc0"/>'}
   <text x="22" y="34" ${F} class="nm" data-max="274" font-weight="700" font-size="20" fill="#111">${esc(p.nom.toUpperCase())}   /   ${p.alt}</text>
   <text x="478" y="34" text-anchor="end" ${F} class="nm" data-max="170" font-weight="600" font-size="14" letter-spacing="1" fill="#111">${esc(v.nom.toUpperCase())}</text>
@@ -325,15 +348,15 @@ function colocar(){const c=$('foto').parentElement.clientWidth/100;if(!esqAct||!
  $('sobre').style.transform=`matrix3d(${[(x1-x0+g*x1)/W,(y1-y0+g*y1)/W,0,g/W,(x3-x0+h*x3)/H,(y3-y0+h*y3)/H,0,h/H,0,0,1,0,x0,y0,0,1].join()})`}
 function modelo(d,p,v){const puesto=d.nom||d.tiempo,src='modelos/'+v.m+'.jpg?v=2';
  if($('foto').getAttribute('src')!==src)$('foto').src=src;
- $('foto').alt=`Souvenir de ${p.nom} desde ${v.nom} con la placa`;
+ $('foto').alt=`Souvenir 3D · ${p.nom}, ${desde(v.nom)}`;
  $('sobre').innerHTML=plateSVG(puesto?d:{...d,nom:'Joan García',fecha:'2026-12-14',tiempo:'00:42:35'},true);fitAll($('sobre'));
- $('nota').textContent=puesto?'Así quedará el tuyo':'Ejemplo';esqAct=v.esq;colocar();
+ $('nota').textContent=puesto?T('Así quedará el tuyo'):T('Ejemplo');esqAct=v.esq;colocar();
  const o=puesto?d:{nom:'Joan García',fecha:'2026-12-14',tiempo:'00:42:35'};
- pieza={m:v.m,o:{titulo:p.nom.toLocaleUpperCase('es')+'   /   '+p.alt,vert:v.nom.toLocaleUpperCase('es'),nom:(o.nom||'TU NOMBRE').toLocaleUpperCase('es'),fecha:fechaTxt(o.fecha)||'DD.MM.AAAA',tiempo:o.tiempo||'00:00:00',km:v.km,des:v.des,pen:v.pen}};pon3D()}
+ pieza={m:v.m,o:{titulo:p.nom.toLocaleUpperCase('es')+'   /   '+p.alt,vert:v.nom.toLocaleUpperCase('es'),nom:(o.nom||T('Tu nombre')).toLocaleUpperCase('es'),fecha:fechaTxt(o.fecha)||T('DD.MM.AAAA'),tiempo:o.tiempo||'00:00:00',km:v.km,des:v.des,pen:v.pen}};pon3D()}
 // ===== Pieza en 3D: la foto se cambia por el modelo en cuanto se arrastra =====
 let pieza=null,vis=null,vivo=false,visP=null;
 function pinta3D(){const ok=vivo&&vis&&pieza&&vis.modelo===pieza.m,c=$('foto').parentElement;c.classList.toggle('vivo',ok);$('lienzo').tabIndex=ok?0:-1;if(vis)vis.activo=ok;
- $('bGira').hidden=!vis;$('bGira').textContent=!vivo?'↻ Girar en 3D':ok?'Volver':'Cargando…'}
+ $('bGira').hidden=!vis;$('bGira').textContent=!vivo?T('↻ Girar en 3D'):ok?T('Volver'):T('Cargando…')}
 function pon3D(){if(!vis||!pieza)return;vis.placa(pieza.o);if(vis.modelo!==pieza.m){const m=pieza.m;vis.cargar(m).then(pinta3D).catch(()=>{vivo=false;pinta3D()})}pinta3D()}
 function carga3D(){return visP||(visP=Promise.all([import('./visor.js?v=1'),...[500,600,700].map(w=>document.fonts.load(w+' 20px "Barlow Condensed"').catch(()=>0))]).then(([m])=>{vis=m.crear($('lienzo'),()=>{$('pista').style.opacity=0});pon3D()}).catch(()=>{vis=null}))}
 function activa3D(si){if(si&&(!vis||vis.modelo!==pieza.m))return false;if(si===vivo)return true;vivo=si;if(si){$('pista').hidden=false;$('pista').style.opacity=1}else $('pista').hidden=true;pinta3D();return true}
@@ -349,30 +372,30 @@ function activa3D(si){if(si&&(!vis||vis.modelo!==pieza.m))return false;if(si===v
 function fitAll(r){r.querySelectorAll('text.nm').forEach(t=>{try{const m=+t.dataset.max;t.removeAttribute('textLength');if(t.getComputedTextLength()>m){t.setAttribute('textLength',m);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}})}
 function datos(){return{port:st.port,vert:st.vert,estilo:'alu',nom:$('fNom').value.trim(),fecha:$('fFecha').value,tiempo:$('fTiempo').value.trim()}}
 function validar(d){
- if(!d.nom)return'Escribe el nombre del ciclista.';
- if(d.nom.length>22)return'El nombre no cabe: máximo 22 caracteres.';
- if(!d.fecha)return'Indica la fecha de la subida.';
- if(d.fecha>hoy())return'La fecha no puede ser futura.';
- if(!tiempoOk(d.tiempo))return'El tiempo debe ser hh:mm:ss, por ejemplo 00:42:35.';
+ if(!d.nom)return T('Escribe el nombre del ciclista.');
+ if(d.nom.length>22)return T('El nombre no cabe: máximo 22 caracteres.');
+ if(!d.fecha)return T('Indica la fecha de la subida.');
+ if(d.fecha>hoy())return T('La fecha no puede ser futura.');
+ if(!tiempoOk(d.tiempo))return T('El tiempo debe ser hh:mm:ss, por ejemplo 00:42:35.');
  return'';
 }
 function render(){
- $('ports').innerHTML=PORTS.map(p=>`<button class="port" data-p="${p.id}" aria-pressed="${st.port===p.id}" ${p.prox?'disabled':''}><span><h3>${esc(p.nom)}</h3><small>${p.prox?'Próximamente':p.alt+' · '+(p.verts.length>1?p.verts.length+' vertientes':'desde '+esc(p.verts[0].nom))}</small></span></button>`).join('');
+ $('ports').innerHTML=PORTS.map(p=>`<button class="port" data-p="${p.id}" aria-pressed="${st.port===p.id}" ${p.prox?'disabled':''}><span><h3>${esc(p.nom)}</h3><small>${p.prox?T('Próximamente'):p.alt+' · '+(p.verts.length>1?T('{0} vertientes',p.verts.length):esc(desde(p.verts[0].nom)))}</small></span></button>`).join('');
  const p=PORTS.find(x=>x.id===st.port);
- $('verts').innerHTML=p.verts.map(v=>`<button data-v="${v.id}" aria-pressed="${st.vert===v.id}"><b>Desde ${esc(v.nom)}</b><span>${v.km} · ${v.des} · ${v.pen}</span></button>`).join('');
+ $('verts').innerHTML=p.verts.map(v=>`<button data-v="${v.id}" aria-pressed="${st.vert===v.id}"><b>${esc(desde(v.nom,1))}</b><span>${v.km} · ${v.des} · ${v.pen}</span></button>`).join('');
  preview();
 }
 function preview(){
  const d=datos();
  $('plate').innerHTML=plateSVG(d);fitAll($('plate'));
  const pt=PORTS.find(x=>x.id===st.port),v=pt.verts.find(x=>x.id===st.vert);modelo(d,pt,v);
- $('capPort').textContent=PORTS.find(x=>x.id===st.port).nom+' desde '+v.nom;
- $('cNom').textContent=(d.nom.length?d.nom.length+'/22 · ':'Máximo 22 caracteres. ')+'Se graba en mayúsculas.';
+ $('capPort').textContent=PORTS.find(x=>x.id===st.port).nom+' '+desde(v.nom);
+ $('cNom').textContent=(d.nom.length?d.nom.length+'/22 · ':T('Máximo 22 caracteres. '))+T('Se graba en mayúsculas.');
  const touched=d.nom||d.tiempo;
  $('eForm').textContent=touched?validar(d):'';
  $('bPedir').disabled=!!validar(d)||!$('ok').checked;
- $('hGuest').textContent=user?'Sesión iniciada como '+user.nombre+'. Tus placas se guardan en tu historial.':'Sin cuenta también puedes pedir; con cuenta tendrás tu historial.';
- $('bGuardar').textContent=user?'Guardar en mi historial':'Entrar para guardar';
+ $('hGuest').textContent=user?T('Sesión iniciada como {0}. Tus placas se guardan en tu historial.',user.nombre):T('Sin cuenta también puedes pedir; con cuenta tendrás tu historial.');
+ $('bGuardar').textContent=user?T('Guardar en mi historial'):T('Entrar para guardar');
 }
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3600)}
 // ===== Ajustes =====
@@ -427,27 +450,27 @@ const db={
  async activarCupon(code){if(REMOTO)return api('activarCupon',{clave,code});
   const cs=L.cup(),x=cs.find(q=>q.code===code);if(x){x.activo=!x.activo;L.setCup(cs)}return{ok:true}}
 };
-async function llamar(p,err){try{const r=await p;if(r&&r.error){toast(r.error);if(/Sesión caducada/.test(r.error))salir();if(/Clave incorrecta/.test(r.error)){clave='';try{sessionStorage.removeItem('acc_clave')}catch(e){}}}return r||{}}
- catch(e){toast(err||'No se ha podido conectar. Inténtalo de nuevo.');return{error:'red'}}}
+async function llamar(p,err){try{const r=await p;if(r&&r.error){toast(T(r.error));if(/Sesión caducada/.test(r.error))salir();if(/Clave incorrecta/.test(r.error)){clave='';try{sessionStorage.removeItem('acc_clave')}catch(e){}}}return r||{}}
+ catch(e){toast(err||T('No se ha podido conectar. Inténtalo de nuevo.'));return{error:'red'}}}
 
 // ===== Historial del cliente =====
 let histCache=[];
 async function renderHist(){
- if(!user){$('hHist').textContent='';$('hist').innerHTML='<div class="empty panel">Entra o crea una cuenta para ver el historial de tus placas.<div class="actions" style="justify-content:center"><button class="btn" id="bHistLogin" style="flex:0 1 220px">Entrar o crear cuenta</button></div></div>';$('bHistLogin').onclick=()=>abrirAuth();return}
- $('hHist').textContent='Cargando…';$('hist').innerHTML='';
+ if(!user){$('hHist').textContent='';$('hist').innerHTML='<div class="empty panel">'+T('Entra o crea una cuenta para ver el historial de tus placas.')+'<div class="actions" style="justify-content:center"><button class="btn" id="bHistLogin" style="flex:0 1 220px">'+T('Entrar o crear cuenta')+'</button></div></div>';$('bHistLogin').onclick=()=>abrirAuth();return}
+ $('hHist').textContent=T('Cargando…');$('hist').innerHTML='';
  const r=await llamar(db.historial());const h=histCache=r.lista||[];
  if(!user)return;
- $('hHist').textContent=h.length+(h.length===1?' placa':' placas')+' de '+user.nombre;
- $('hist').innerHTML=h.length?h.map((x,i)=>`<div class="hcard">${plateSVG(x)}<p>${esc(x.ref)} · ${esc(x.estado)} · ${esc(x.creado)}</p><div class="actions"><button class="btn ghost" data-r="${i}">Abrir y editar</button></div></div>`).join(''):'<div class="empty panel">Aún no tienes placas guardadas.</div>';fitAll($('hist'));
+ $('hHist').textContent=T(h.length===1?'{0} placa':'{0} placas',h.length)+' · '+user.nombre;
+ $('hist').innerHTML=h.length?h.map((x,i)=>`<div class="hcard">${plateSVG(x)}<p>${esc(T(x.ref))} · ${esc(T(x.estado))} · ${esc(x.creado)}</p><div class="actions"><button class="btn ghost" data-r="${i}">${T('Abrir y editar')}</button></div></div>`).join(''):'<div class="empty panel">'+T('Aún no tienes placas guardadas.')+'</div>';fitAll($('hist'));
 }
 function vista(v){
  $('vCrear').hidden=v!=='crear';$('vHist').hidden=v!=='hist';$('vAdmin').hidden=v!=='admin';
  $('nCrear').setAttribute('aria-current',v==='crear');$('nHist').setAttribute('aria-current',v==='hist');$('nAdmin').setAttribute('aria-current',v==='admin');
  if(v==='hist')renderHist();if(v==='admin')cargarAdmin();
 }
-function cuentaUI(){$('nCuenta').textContent=user?user.nombre.split(' ')[0]:'Entrar';preview()}
+function cuentaUI(){$('nCuenta').textContent=user?user.nombre.split(' ')[0]:T('Entrar');preview()}
 let modo='ent';
-function setModo(m){modo=m;$('tEnt').setAttribute('aria-pressed',m==='ent');$('tReg').setAttribute('aria-pressed',m==='reg');$('regOnly').hidden=m!=='reg';$('bAuth').textContent=m==='reg'?'Crear cuenta':'Entrar';$('eAuth').textContent=''}
+function setModo(m){modo=m;$('tEnt').setAttribute('aria-pressed',m==='ent');$('tReg').setAttribute('aria-pressed',m==='reg');$('regOnly').hidden=m!=='reg';$('bAuth').textContent=m==='reg'?T('Crear cuenta'):T('Entrar');$('eAuth').textContent=''}
 function abrirAuth(){setModo('ent');$('dlg').showModal()}
 function salir(){user=null;store.set('acc_session',null);cuentaUI()}
 
@@ -463,13 +486,13 @@ $('ok').onchange=preview;
 let pend=null,cupAct=null;
 const paisSel=()=>$('ePais').value==='otro'?$('eOtro').value.trim():$('ePais').value;
 function pintaEnv(){const o=$('ePais').value==='otro',and=paisSel().toLowerCase()==='andorra';$('eOtroW').hidden=!o;$('eCp').placeholder=and?'AD500':'';
- $('eEnv').textContent=and?'Envío gratis.':'Gastos de envío aparte: te escribiremos con el importe antes de enviarlo.'}
+ $('eEnv').textContent=and?T('Envío gratis.'):T('Gastos de envío aparte: te escribiremos con el importe antes de enviarlo.')}
 $('ePais').onchange=pintaEnv;$('eOtro').oninput=pintaEnv;
 function importe(){const b=+CONFIG.precio||0;return cupAct?Math.round(b*(1-cupAct.valor/100)*100)/100:b}
-function pintaImp(){const gr=!!cupAct&&importe()===0;$('pPasos').hidden=gr;$('pGratis').hidden=!gr;$('bPagar').textContent=gr?'Confirmar pedido':'Ya he enviado el Bizum';$('pImp').textContent=cupAct?fmt(importe())+' (antes '+fmt(+CONFIG.precio)+', cupón '+cupAct.code+')':fmt(+CONFIG.precio)}
+function pintaImp(){const gr=!!cupAct&&importe()===0;$('pPasos').hidden=gr;$('pGratis').hidden=!gr;$('bPagar').textContent=gr?T('Confirmar pedido'):T('Ya he enviado el Bizum');$('pImp').textContent=cupAct?fmt(importe())+T(' (antes {0}, cupón {1})',fmt(+CONFIG.precio),cupAct.code):fmt(+CONFIG.precio)}
 $('bCup').onclick=async()=>{const code=$('pCup').value.replace(/\D/g,'');if(!code){cupAct=null;$('hCup').textContent='';pintaImp();return}
- $('hCup').textContent='Comprobando…';const r=await llamar(db.cupon(code));cupAct=r.cup||null;
- $('hCup').textContent=cupAct?'Cupón aplicado: '+cupAct.valor+' % de descuento.':(r.error&&r.error!=='red'?r.error:'');pintaImp()};
+ $('hCup').textContent=T('Comprobando…');const r=await llamar(db.cupon(code));cupAct=r.cup||null;
+ $('hCup').textContent=cupAct?T('Cupón aplicado: {0} % de descuento.',cupAct.valor):(r.error&&r.error!=='red'?T(r.error):'');pintaImp()};
 $('bPedir').onclick=()=>{
  pend={...datos(),ref:nuevaRef()};
  $('pRef').textContent=pend.ref;$('pCon').textContent=pend.ref;
@@ -486,16 +509,16 @@ $('fPago').addEventListener('submit',async e=>{
  const tel=$('pTel').value.replace(/\D/g,''),mail=$('pMail').value.trim();
  const envio={dest:$('eDest').value.trim(),pais:paisSel(),calle:$('eCalle').value.trim(),cp:$('eCp').value.trim(),pob:$('ePob').value.trim()};
  const falta=[['dest','eDest'],['pais','eOtro'],['calle','eCalle'],['cp','eCp'],['pob','ePob']].find(x=>!envio[x[0]]);
- if(falta){$('ePago').textContent='Completa la dirección de entrega.';$(falta[1]).focus();return}
- if(tel.length<6){$('ePago').textContent='Escribe tu teléfono de Bizum.';return}
- if(!/^\S+@\S+\.\S+$/.test(mail)){$('ePago').textContent='Escribe un correo válido para la confirmación.';return}
- enviando=true;$('bPagar').disabled=true;$('ePago').textContent='Enviando pedido…';
- const r=await llamar(db.pedido({d:pend,ref:pend.ref,tel,mail,envio,code:cupAct?cupAct.code:'',ubic:ubicacion()}));
+ if(falta){$('ePago').textContent=T('Completa la dirección de entrega.');$(falta[1]).focus();return}
+ if(tel.length<6){$('ePago').textContent=T('Escribe tu teléfono de Bizum.');return}
+ if(!/^\S+@\S+\.\S+$/.test(mail)){$('ePago').textContent=T('Escribe un correo válido para la confirmación.');return}
+ enviando=true;$('bPagar').disabled=true;$('ePago').textContent=T('Enviando pedido…');
+ const r=await llamar(db.pedido({d:pend,ref:pend.ref,tel,mail,envio:{...envio,paisTxt:T(envio.pais)},lang:idi,code:cupAct?cupAct.code:'',ubic:ubicacion()}));
  enviando=false;$('bPagar').disabled=false;
- if(!r.ped){$('ePago').textContent=r.error&&r.error!=='red'?r.error:'No se ha podido enviar. Inténtalo de nuevo.';return}
+ if(!r.ped){$('ePago').textContent=r.error&&r.error!=='red'?T(r.error):T('No se ha podido enviar. Inténtalo de nuevo.');return}
  const x=r.ped;
- $('avisoTxt').textContent=REMOTO?'Te hemos enviado la confirmación a '+mail+'.':'Modo prueba: este es el aviso que te llegará por correo con cada pedido.';
- $('aviso').textContent=`Pedido ${x.ref}\n${PORTS.find(p=>p.id===x.port).nom} · ${(x.nom||'').toLocaleUpperCase('es')}\n${fechaTxt(x.fecha)} · ${x.tiempo}\nImporte: ${fmt(x.importe)}${x.cupon?' (cupón '+x.cupon+')':''}\n${x.importe===0?'Gratis con tu cupón.':'Bizum al +376 '+CONFIG.bizum+' con el concepto '+x.ref+'.'}\n${x.envio==='Gratis'?'Envío gratis en Andorra.':'Gastos de envío aparte: te escribiremos con el importe.'}`;
+ $('avisoTxt').textContent=REMOTO?T('Te hemos enviado la confirmación a {0}.',mail):'Modo prueba: este es el aviso que te llegará por correo con cada pedido.';
+ $('aviso').textContent=[T('Pedido {0}',x.ref),PORTS.find(p=>p.id===x.port).nom+' · '+(x.nom||'').toLocaleUpperCase('es'),fechaTxt(x.fecha)+' · '+x.tiempo,T('Importe: {0}',fmt(x.importe))+(x.cupon?T(' (cupón {0})',x.cupon):''),x.importe===0?T('Gratis con tu cupón.'):T('Bizum al {0} con el concepto {1}.','+376 '+CONFIG.bizum,x.ref),x.envio==='Gratis'?T('Envío gratis en Andorra.'):T('Gastos de envío aparte: te escribiremos con el importe.')].join('\n');
  $('dlgPago').close();$('dlgAviso').showModal();$('ok').checked=false;preview();
 });
 $('bAvisoOk').onclick=()=>$('dlgAviso').close();
@@ -536,7 +559,7 @@ $('fCup').addEventListener('submit',async e=>{e.preventDefault();
 $('vAdmin').onclick=async e=>{const f=e.target.closest('[data-f]');if(f){filtro=filtro===f.dataset.f?'':f.dataset.f;renderAdmin();return}
  const o=e.target.closest('[data-ok]');if(o){o.disabled=true;const r=await llamar(db.marcar(o.dataset.ok));if(!r.error){toast('Pedido '+o.dataset.ok+' marcado como cobrado.');cargarAdmin()}else o.disabled=false;return}
  const t=e.target.closest('[data-tog]');if(t){t.disabled=true;await llamar(db.activarCupon(t.dataset.tog));cargarAdmin();return}
- const c=e.target.closest('[data-copy]');if(c){const x=adm.cupones.find(q=>String(q.code)===c.dataset.copy);const msg=`¡Hola! Tienes un ${x.valor} % de descuento en tu placa de Andorra Cycling Collection. Usa el cupón ${x.code} al pagar (válido para un solo pedido)${x.cad?' antes del '+fechaTxt(x.cad):''}.`;
+ const c=e.target.closest('[data-copy]');if(c){const x=adm.cupones.find(q=>String(q.code)===c.dataset.copy);const msg=T('¡Hola! Tienes un {0} % de descuento en tu souvenir de Andorra Cycling Collection. Usa el cupón {1} al pagar (válido para un solo pedido)',x.valor,x.code)+(x.cad?T(' antes del {0}',fechaTxt(x.cad)):'')+'.\n'+location.origin+location.pathname+'?lang='+idi;
   try{await navigator.clipboard.writeText(msg);toast('Mensaje copiado, listo para enviar.')}catch(er){toast(msg)}}};
 function ruta(){const a=location.hash==='#admin';$('nAdmin').hidden=!a;if(a)vista('admin')}
 $('nAdmin').onclick=()=>vista('admin');
@@ -544,32 +567,35 @@ addEventListener('hashchange',ruta);
 
 // ===== Cuenta =====
 $('bGuardar').onclick=async()=>{if(!user){abrirAuth();return}const d=datos();const er=validar(d);if(er){$('eForm').textContent=er;return}
- const r=await llamar(db.borrador(d));if(r.ok)toast('Guardada en tu historial.')};
+ const r=await llamar(db.borrador(d));if(r.ok)toast(T('Guardada en tu historial.'))};
 $('nCrear').onclick=()=>vista('crear');$('nHist').onclick=()=>vista('hist');
 $('nCuenta').onclick=()=>{if(user){$('oNom').textContent=user.nombre;$('oMail').textContent=user.mail;$('dlgOut').showModal()}else abrirAuth()};
-$('bSalir').onclick=()=>{salir();$('dlgOut').close();vista('crear');toast('Sesión cerrada.')};
+$('bSalir').onclick=()=>{salir();$('dlgOut').close();vista('crear');toast(T('Sesión cerrada.'))};
 $('bVolver').onclick=()=>$('dlgOut').close();
 $('tEnt').onclick=()=>setModo('ent');$('tReg').onclick=()=>setModo('reg');
 $('bCerrar').onclick=()=>$('dlg').close();
 $('fAuth').addEventListener('submit',async e=>{
  e.preventDefault();
  const mail=$('aMail').value.trim().toLowerCase(),pass=$('aPass').value;
- if(!/^\S+@\S+\.\S+$/.test(mail)){$('eAuth').textContent='Revisa el correo.';return}
- if(pass.length<6){$('eAuth').textContent='La contraseña necesita al menos 6 caracteres.';return}
- const h=await hash(pass);$('eAuth').textContent='Un momento…';
+ if(!/^\S+@\S+\.\S+$/.test(mail)){$('eAuth').textContent=T('Revisa el correo.');return}
+ if(pass.length<6){$('eAuth').textContent=T('La contraseña necesita al menos 6 caracteres.');return}
+ const h=await hash(pass);$('eAuth').textContent=T('Un momento…');
  let r;
- if(modo==='reg'){const nombre=$('aNom').value.trim();if(!nombre){$('eAuth').textContent='Escribe tu nombre.';return}
+ if(modo==='reg'){const nombre=$('aNom').value.trim();if(!nombre){$('eAuth').textContent=T('Escribe tu nombre.');return}
   r=await llamar(db.registro(mail,nombre,h));if(r.user&&!$('fNom').value)$('fNom').value=nombre}
  else r=await llamar(db.login(mail,h));
- if(!r.user){$('eAuth').textContent=r.error&&r.error!=='red'?r.error:'No se ha podido conectar.';return}
- user=r.user;store.set('acc_session',user);$('dlg').close();$('aPass').value='';$('eAuth').textContent='';cuentaUI();toast('Hola, '+user.nombre.split(' ')[0]+'.');
+ if(!r.user){$('eAuth').textContent=r.error&&r.error!=='red'?T(r.error):T('No se ha podido conectar.');return}
+ user=r.user;store.set('acc_session',user);$('dlg').close();$('aPass').value='';$('eAuth').textContent='';cuentaUI();toast(T('Hola, {0}.',user.nombre.split(' ')[0]));
 });
 $('hist').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const x=histCache[+b.dataset.r];if(!x)return;
  st={port:x.port,vert:x.vert};$('fNom').value=x.nom;$('fFecha').value=x.fecha;$('fTiempo').value=x.tiempo;vista('crear');render();scrollTo({top:0,behavior:'smooth'})};
 
 $('fFecha').max=hoy();$('fFecha').value=hoy();
 $('demo').hidden=REMOTO;
-render();cuentaUI();
+$('idi').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||b.dataset.i===idi)return;idi=b.dataset.i;store.set('acc_idioma',idi);
+ const u=new URL(location);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(null,'',u)}
+ $('toast').style.display='none';$('ePago').textContent=$('hCup').textContent='';traduce();setModo(modo);render();cuentaUI();pintaImp();pintaEnv();pinta3D();if(!$('vHist').hidden)renderHist()};
+traduce();render();cuentaUI();
 try{document.fonts.ready.then(preview)}catch(e){}
 ruta();
 }
