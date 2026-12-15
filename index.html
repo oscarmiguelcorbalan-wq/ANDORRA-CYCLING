@@ -64,8 +64,12 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width
 .photo{position:relative;border-radius:14px;overflow:hidden;background:#2a2b2e;aspect-ratio:1}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .sobre{position:absolute;left:0;top:0;width:500px;height:170px;transform-origin:0 0;mix-blend-mode:multiply;pointer-events:none}.sobre svg{width:500px;height:170px;display:block}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;outline-offset:-3px}
+.photo{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.photo img{-webkit-user-drag:none}.photo:active{cursor:grabbing}
+.photo.vivo{touch-action:none}.photo.vivo #lienzo{opacity:1}.photo.vivo #foto,.photo.vivo .sobre{visibility:hidden}
 @media(max-width:880px){.photo{order:-1;position:sticky;top:8px;z-index:2;width:min(100%,40vh);justify-self:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}.plate{margin-top:0}}
 .photo .note{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:6px}
+.photo .gira{left:auto;right:10px;border:0;min-height:32px;padding:4px 11px;font-weight:600;cursor:pointer;background:var(--red)}.photo .gira::after{content:'';position:absolute;inset:-8px}.photo .pista{top:auto;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .plate{margin-top:16px}
 .plate svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
 .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
@@ -144,7 +148,7 @@ pre,.scroll{overflow-x:auto}
 
    <div class="pv">
     <div class="panel">
-     <div class="photo"><img id="foto" alt="" width="800" height="800"><div class="sobre" id="sobre" aria-hidden="true"></div><span class="note" id="nota"></span></div>
+     <div class="photo"><img id="foto" alt="" width="800" height="800"><div class="sobre" id="sobre" aria-hidden="true"></div><canvas id="lienzo" tabindex="-1" role="img" aria-label="Souvenir en 3D. Con las flechas del teclado se gira."></canvas><span class="note" id="nota"></span><button type="button" class="note gira" id="bGira" hidden></button><span class="note pista" id="pista" hidden>Arrastra para girar · dos dedos para acercar</span></div>
      <div class="plate" id="plate"></div>
      <div class="cap"><span>Vista previa de tu placa · 100 × 34 mm</span><span id="capPort"></span></div>
      <p class="precio"><b>50 €</b> Envío gratis en Andorra. Resto del mundo, gastos de envío aparte.</p>
@@ -323,7 +327,25 @@ function modelo(d,p,v){const puesto=d.nom||d.tiempo,src='modelos/'+v.m+'.jpg?v=2
  if($('foto').getAttribute('src')!==src)$('foto').src=src;
  $('foto').alt=`Souvenir de ${p.nom} desde ${v.nom} con la placa`;
  $('sobre').innerHTML=plateSVG(puesto?d:{...d,nom:'Joan García',fecha:'2026-12-14',tiempo:'00:42:35'},true);fitAll($('sobre'));
- $('nota').textContent=puesto?'Así quedará el tuyo':'Ejemplo';esqAct=v.esq;colocar()}
+ $('nota').textContent=puesto?'Así quedará el tuyo':'Ejemplo';esqAct=v.esq;colocar();
+ const o=puesto?d:{nom:'Joan García',fecha:'2026-12-14',tiempo:'00:42:35'};
+ pieza={m:v.m,o:{titulo:p.nom.toLocaleUpperCase('es')+'   /   '+p.alt,vert:v.nom.toLocaleUpperCase('es'),nom:(o.nom||'TU NOMBRE').toLocaleUpperCase('es'),fecha:fechaTxt(o.fecha)||'DD.MM.AAAA',tiempo:o.tiempo||'00:00:00',km:v.km,des:v.des,pen:v.pen}};pon3D()}
+// ===== Pieza en 3D: la foto se cambia por el modelo en cuanto se arrastra =====
+let pieza=null,vis=null,vivo=false,visP=null;
+function pinta3D(){const ok=vivo&&vis&&pieza&&vis.modelo===pieza.m,c=$('foto').parentElement;c.classList.toggle('vivo',ok);$('lienzo').tabIndex=ok?0:-1;if(vis)vis.activo=ok;
+ $('bGira').hidden=!vis;$('bGira').textContent=vivo?'Volver':'↻ Girar en 3D'}
+function pon3D(){if(!vis||!pieza)return;vis.placa(pieza.o);if(vis.modelo!==pieza.m){const m=pieza.m;vis.cargar(m).then(pinta3D).catch(()=>{vivo=false;pinta3D()})}pinta3D()}
+function carga3D(){return visP||(visP=Promise.all([import('./visor.js?v=1'),...[500,600,700].map(w=>document.fonts.load(w+' 20px "Barlow Condensed"').catch(()=>0))]).then(([m])=>{vis=m.crear($('lienzo'),()=>{$('pista').style.opacity=0});pon3D()}).catch(()=>{vis=null}))}
+function activa3D(si){if(si&&(!vis||vis.modelo!==pieza.m))return false;if(si===vivo)return true;vivo=si;if(si){$('pista').hidden=false;$('pista').style.opacity=1}else $('pista').hidden=true;pinta3D();return true}
+{const c=$('foto').parentElement;let ini=null;
+ c.addEventListener('dragstart',e=>e.preventDefault());
+ c.addEventListener('pointerdown',e=>{if(e.target.closest('button')||(e.pointerType==='mouse'&&e.button))return;carga3D();if(!vis)return;ini=ini||[e.clientX,e.clientY];vis.baja(e);try{c.setPointerCapture(e.pointerId)}catch(_){}});
+ c.addEventListener('pointermove',e=>{if(!ini||!vis)return;if(!vivo){const x=Math.abs(e.clientX-ini[0]),y=Math.abs(e.clientY-ini[1]);if(x<6||(e.pointerType!=='mouse'&&x<y)||!activa3D(true))return}vis.mueve(e)});
+ const fin=e=>{if(vis)vis.sube(e);if(e.isPrimary)ini=null};c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin);
+ ['fNom','fFecha','fTiempo'].forEach(i=>$(i).addEventListener('focus',()=>{if(vivo)vis.centrar()}));
+ $('bGira').onclick=()=>{if(vivo){vis.centrar();activa3D(false)}else{vis.centrar();activa3D(true)}};
+ $('lienzo').addEventListener('keydown',e=>{const k={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(k&&vis){e.preventDefault();vis.girar(...k)}else if((e.key==='+'||e.key==='-')&&vis)vis.zoom(e.key==='+'?.9:1.1)});
+ const ya=()=>(window.requestIdleCallback||(f=>setTimeout(f,600)))(()=>carga3D());document.readyState==='complete'?ya():addEventListener('load',ya)}
 function fitAll(r){r.querySelectorAll('text.nm').forEach(t=>{try{const m=+t.dataset.max;t.removeAttribute('textLength');if(t.getComputedTextLength()>m){t.setAttribute('textLength',m);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}})}
 function datos(){return{port:st.port,vert:st.vert,estilo:'alu',nom:$('fNom').value.trim(),fecha:$('fFecha').value,tiempo:$('fTiempo').value.trim()}}
 function validar(d){
